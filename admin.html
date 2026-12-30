@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<meta name="robots" content="noindex,nofollow">
+<title>MILLION WALL — Admin Dashboard</title>
+<style>
+:root{--bg:#0b0d12;--panel:#141923;--panel2:#10151d;--line:#29313d;--text:#f6f7f9;--muted:#aab3c0;--gold:#f3c51b;--green:#a6e7a0;--red:#ed3448}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto;padding-bottom:60px}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:900;letter-spacing:-.05em;text-decoration:none}.brand b{color:var(--gold)}
+.nav-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;color:var(--text);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;font-size:13px}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#17150c}
+.btn.ok{border-color:#5b9b68;color:var(--green)}
+.btn.warn{border-color:#a8872a;color:var(--gold)}
+.btn.danger{border-color:#8f323d;color:#ff8a96}
+.btn:hover:not(:disabled){filter:brightness(1.1)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+.login-box{max-width:420px;margin:60px auto}
+label{display:block;font-size:12px;color:var(--muted);margin-top:10px}
+input:not([type=checkbox]),select,textarea{width:100%;margin-top:5px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0b0e13;color:var(--text);font:inherit}
+textarea{min-height:80px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.stat strong{display:block;font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tab{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);cursor:pointer;font-weight:700;font-size:13px}
+.tab.active{background:var(--gold);border-color:var(--gold);color:#17150c}
+.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.item{display:grid;grid-template-columns:1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.item:last-child{border-bottom:0}
+.meta{font-size:12px;color:var(--muted);margin-top:4px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;border:1px solid var(--line)}
+.badge.pending{color:var(--gold);border-color:#f3c51b55}
+.badge.approved{color:var(--green);border-color:#a6e7a055}
+.badge.rejected,.badge.open{color:#ff8a96;border-color:#ed344855}
+.badge.resolved,.badge.dismissed{color:var(--muted)}
+.thumb{max-width:220px;max-height:150px;border-radius:10px;margin-top:10px;display:block;border:1px solid var(--line);object-fit:cover}
+.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.msg{margin-top:10px;font-size:13px;min-height:18px;color:var(--green)}.msg.err{color:var(--red)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.audit-row{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.audit-row:last-child{border-bottom:0}
+.hidden{display:none!important}
+@media(max-width:920px){.stats{grid-template-columns:repeat(3,1fr)}.filters{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}.item{grid-template-columns:1fr}.actions{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="wrap nav" style="padding-bottom:0">
+  <a class="brand" href="index.html">MILLION <b>WALL</b> <span style="font-size:12px;color:var(--muted);font-weight:600">ADMIN</span></a>
+  <div class="nav-right">
+    <a class="btn" href="index.html">← Back to site</a>
+    <button class="btn hidden" id="exportCsvBtn" type="button">Export CSV</button>
+    <button class="btn hidden" id="exportJsonBtn" type="button">Export JSON</button>
+    <button class="btn danger hidden" id="logoutBtn" type="button">Log out</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card login-box" id="loginView">
+    <h2 style="margin-top:0">Admin Sign In</h2>
+    <p style="font-size:13px;color:var(--muted)">Sign in with your authorized Supabase Admin account.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" required autocomplete="email" placeholder="Odaiealmashani@gmail.com">
+      <label for="loginPass">Password</label>
+      <input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••">
+      <button class="btn primary" id="loginBtn" type="submit" style="width:100%;margin-top:16px">Sign In</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+  </section>
+
+  <section class="hidden" id="dashView">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px">
+      <div style="font-size:13px;color:var(--muted)">Signed in as: <strong id="adminEmail" style="color:var(--text)"></strong></div>
+      <button class="btn" id="refreshBtn" type="button">↻ Refresh data</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong id="stPending">0</strong><span>Pending review</span></div>
+      <div class="stat"><strong id="stApproved">0</strong><span>Approved total</span></div>
+      <div class="stat"><strong id="stRejected">0</strong><span>Rejected</span></div>
+      <div class="stat"><strong id="stMessages">0</strong><span>Public stories</span></div>
+      <div class="stat"><strong id="stPhotos">0</strong><span>Public photos</span></div>
+      <div class="stat"><strong id="stSupporters">0</strong><span>Confirmed supporters</span></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="tabModeration" type="button">Submissions</button>
+      <button class="tab" data-tab="tabSupporters" type="button">Supporters &amp; Audit</button>
+      <button class="tab" data-tab="tabRemovals" type="button">Removal Requests (<span id="openRemCount">0</span>)</button>
+      <button class="tab" data-tab="tabSettings" type="button">Site Settings</button>
+    </div>
+
+    <div class="card" id="tabModeration">
+      <div class="filters">
+        <div>
+          <label for="fSearch">Search name / text / ID</label>
+          <input id="fSearch" placeholder="Search…">
+        </div>
+        <div>
+          <label for="fStatus">Status</label>
+          <select id="fStatus">
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="all">All statuses</option>
+          </select>
+        </div>
+        <div>
+          <label for="fCountry">Country</label>
+          <input id="fCountry" placeholder="Filter country">
+        </div>
+        <div>
+          <label for="fFrom">From date</label>
+          <input id="fFrom" type="date">
+        </div>
+        <div>
+          <label for="fTo">To date</label>
+          <input id="fTo" type="date">
+        </div>
+      </div>
+      <div class="msg" id="modMsg"></div>
+      <div id="subList"></div>
+    </div>
+
+    <div class="card hidden" id="tabSupporters">
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-top:0">Confirmed Supporters (Manual Revolut Verification)</h3>
+          <p style="font-size:13px;color:var(--muted)">Only update this counter after confirming payments directly inside your Revolut account. Every change is recorded in the audit log.</p>
+          <form id="supporterForm">
+            <label for="supCountInput">Confirmed supporters count</label>
+            <input id="supCountInput" type="number" min="0" step="1" required>
+            <label for="supNoteInput">Audit note (optional)</label>
+            <input id="supNoteInput" maxlength="300" placeholder="e.g., Verified 2 transfers in Revolut on Dec 30">
+            <button class="btn primary" id="supSaveBtn" type="submit" style="margin-top:14px">Save confirmed count</button>
+            <div class="msg" id="supMsg"></div>
+          </form>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Recent Audit Log</h3>
+          <div id="auditList" style="max-height:360px;overflow:auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="tabRemovals">
+      <h3 style="margin-top:0">GDPR Removal Requests &amp; Reports</h3>
+      <div class="msg" id="remMsg"></div>
+      <div id="remList"></div>
+    </div>
+
+    <div class="card hidden" id="tabSettings">
+      <h3 style="margin-top:0">Public Site Copy &amp; Support Link</h3>
+      <form id="settingsForm">
+        <label for="setSupportUrl">Support URL (must start with https://)</label>
+        <input id="setSupportUrl" type="url" required>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:12px">
+          <input id="setSupportEnabled" type="checkbox" style="width:auto;margin:0">
+          <span>Enable optional support section on public website</span>
+        </label>
+        <label for="setEyebrow">Hero Eyebrow</label>
+        <input id="setEyebrow" maxlength="100" required>
+        <label for="setTitle">Hero Headline</label>
+        <input id="setTitle" maxlength="180" required>
+        <label for="setSubtitle">Hero Subtitle</label>
+        <textarea id="setSubtitle" maxlength="500" required></textarea>
+        <button class="btn primary" id="setSaveBtn" type="submit" style="margin-top:14px">Save site settings</button>
+        <div class="msg" id="setMsg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://eqtdgrlywcleyxaglwja.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5lLtKdpVjOm9CDFXDS4fmw_4aHnS8yl';
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = (id) => document.getElementById(id);
+
+let currentSession = null;
+let allSubmissions = [];
+let pendingUrlMap = {};
+let allAuditLogs = [];
+let allRemovals = [];
+let currentSettings = null;
+let publicCounters = { approved_messages: 0, approved_photos: 0, confirmed_supporters: 0 };
+
+function setMsg(id, text, isErr = false) {
+  const el = $(id);
+  el.className = isErr ? 'msg err' : 'msg';
+  el.textContent = text;
+}
+
+async function callAdminAction(payload) {
+  if (!currentSession) throw new Error('Not signed in');
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-actions`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${currentSession.access_token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Action failed');
+  return data;
+}
+
+document.querySelectorAll('.tab').forEach((t) => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+    t.classList.add('active');
+    ['tabModeration', 'tabSupporters', 'tabRemovals', 'tabSettings'].forEach((id) => {
+      $(id).classList.toggle('hidden', id !== t.getAttribute('data-tab'));
+    });
+  });
+});
+
+async function verifyAndEnterDashboard(session) {
+  currentSession = session;
+  if (!session) {
+    $('loginView').classList.remove('hidden');
+    $('dashView').classList.add('hidden');
+    $('logoutBtn').classList.add('hidden');
+    $('exportCsvBtn').classList.add('hidden');
+    $('exportJsonBtn').classList.add('hidden');
+    return;
+  }
+
+  const { data: adminRow, error } = await sb
+    .from('admin_users')
+    .select('user_id')
+    .eq('user_id', session.user.id)
+    .maybeSingle();
+
+  if (error || !adminRow) {
+    await sb.auth.signOut();
+    currentSession = null;
+    setMsg('loginMsg', 'Access denied: this account is not listed in admin_users.', true);
+    $('loginView').classList.remove('hidden');
+    $('dashView').classList.add('hidden');
+    return;
+  }
+
+  $('adminEmail').textContent = session.user.email || session.user.id;
+  $('loginView').classList.add('hidden');
+  $('dashView').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  $('exportCsvBtn').classList.remove('hidden');
+  $('exportJsonBtn').classList.remove('hidden');
+  await refreshAll();
+}
+
+async function refreshAll() {
+  const [subRes, cntRes, setRes, logRes, remRes] = await Promise.all([
+    sb.from('submissions').select('*').order('created_at', { ascending: false }),
+    sb.rpc('get_public_counters'),
+    sb.from('site_settings').select('*').eq('id', 1).single(),
+    sb.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(50),
+    sb.from('removal_requests').select('*').order('created_at', { ascending: false }),
+  ]);
+
+  allSubmissions = subRes.data || [];
+  const cntRow = Array.isArray(cntRes.data) ? cntRes.data[0] : cntRes.data;
+  publicCounters = cntRow || { approved_messages: 0, approved_photos: 0, confirmed_supporters: 0 };
+  currentSettings = setRes.data || null;
+  allAuditLogs = logRes.data || [];
+  allRemovals = remRes.data || [];
+
+  const pendingPaths = allSubmissions
+    .filter((s) => s.image_path && s.image_bucket === 'pending-photos')
+    .map((s) => s.image_path);
+
+  pendingUrlMap = {};
+  if (pendingPaths.length) {
+    try {
+      const signed = await callAdminAction({ action_type: 'get_pending_photo_urls', paths: pendingPaths });
+      pendingUrlMap = signed.urls || {};
+    } catch {}
+  }
+
+  renderStats();
+  renderSubmissions();
+  renderAudit();
+  renderRemovals();
+  renderSettings();
+}
+
+function renderStats() {
+  $('stPending').textContent = allSubmissions.filter((s) => s.status === 'pending').length;
+  $('stApproved').textContent = allSubmissions.filter((s) => s.status === 'approved').length;
+  $('stRejected').textContent = allSubmissions.filter((s) => s.status === 'rejected').length;
+  $('stMessages').textContent = Number(publicCounters.approved_messages || 0);
+  $('stPhotos').textContent = Number(publicCounters.approved_photos || 0);
+  $('stSupporters').textContent = Number(publicCounters.confirmed_supporters || 0);
+  $('openRemCount').textContent = allRemovals.filter((r) => r.status === 'open').length;
+}
+
+function renderSubmissions() {
+  const q = $('fSearch').value.trim().toLowerCase();
+  const status = $('fStatus').value;
+  const country = $('fCountry').value.trim().toLowerCase();
+  const from = $('fFrom').value;
+  const to = $('fTo').value;
+
+  const filtered = allSubmissions.filter((s) => {
+    if (status !== 'all' && s.status !== status) return false;
+    if (country && !(s.country || '').toLowerCase().includes(country)) return false;
+    if (from && s.created_at.slice(0, 10) < from) return false;
+    if (to && s.created_at.slice(0, 10) > to) return false;
+    if (q) {
+      const hay = `${s.id} ${s.display_name} ${s.country || ''} ${s.message || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const root = $('subList');
+  root.innerHTML = '';
+  if (!filtered.length) {
+    const empty = document.createElement('p');
+    empty.style.color = 'var(--muted)';
+    empty.textContent = 'No submissions match these filters.';
+    root.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach((s) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const left = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = s.display_name + (s.country ? ` · ${s.country}` : '');
+    const badge = document.createElement('span');
+    badge.className = `badge ${s.status}`;
+    badge.style.marginLeft = '8px';
+    badge.textContent = s.status;
+
+    const headerLine = document.createElement('div');
+    headerLine.append(title, badge);
+    left.appendChild(headerLine);
+
+    const msg = document.createElement('p');
+    msg.style.margin = '6px 0';
+    msg.style.overflowWrap = 'anywhere';
+    msg.textContent = s.message || '[Photo only]';
+    left.appendChild(msg);
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = `ID: ${s.id} · Submitted: ${new Date(s.created_at).toLocaleString()}`;
+    left.appendChild(meta);
+
+    if (s.image_path) {
+      const imgUrl = s.image_bucket === 'approved-photos'
+        ? `${SUPABASE_URL}/storage/v1/object/public/approved-photos/${encodeURIComponent(s.image_path)}`
+        : pendingUrlMap[s.image_path];
+      if (imgUrl) {
+        const im = document.createElement('img');
+        im.className = 'thumb';
+        im.src = imgUrl;
+        im.alt = 'Submission preview';
+        left.appendChild(im);
+      }
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+
+    if (s.status !== 'approved') {
+      const b = document.createElement('button');
+      b.className = 'btn ok';
+      b.textContent = 'Approve';
+      b.onclick = () => moderate(s.id, 'approve');
+      actions.appendChild(b);
+    }
+    if (s.status !== 'rejected') {
+      const b = document.createElement('button');
+      b.className = 'btn warn';
+      b.textContent = 'Reject';
+      b.onclick = () => moderate(s.id, 'reject');
+      actions.appendChild(b);
+    }
+    if (s.status !== 'pending') {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = 'Restore to pending';
+      b.onclick = () => moderate(s.id, 'restore');
+      actions.appendChild(b);
+    }
+    const del = document.createElement('button');
+    del.className = 'btn danger';
+    del.textContent = 'Delete';
+    del.onclick = () => {
+      if (confirm('Permanently delete this submission and its photo?')) moderate(s.id, 'delete');
+    };
+    actions.appendChild(del);
+
+    row.append(left, actions);
+    root.appendChild(row);
+  });
+}
+
+async function moderate(submissionId, action) {
+  setMsg('modMsg', 'Updating…');
+  try {
+    await callAdminAction({ action_type: 'moderate', submission_id: submissionId, action });
+    setMsg('modMsg', `Submission ${action}d successfully.`);
+    await refreshAll();
+  } catch (e) {
+    setMsg('modMsg', e.message, true);
+  }
+}
+
+function renderAudit() {
+  if (currentSettings) $('supCountInput').value = currentSettings.confirmed_supporters ?? 0;
+  const root = $('auditList');
+  root.innerHTML = '';
+  if (!allAuditLogs.length) {
+    root.textContent = 'No audit records yet.';
+    return;
+  }
+  allAuditLogs.forEach((log) => {
+    const div = document.createElement('div');
+    div.className = 'audit-row';
+    const top = document.createElement('div');
+    top.textContent = `${new Date(log.created_at).toLocaleString()} — ${log.action} (${log.entity_type} #${log.entity_id.slice(0, 8)})`;
+    const sub = document.createElement('div');
+    sub.style.color = 'var(--muted)';
+    sub.style.fontSize = '12px';
+    sub.textContent = (log.note ? `Note: ${log.note} · ` : '') +
+      `Old: ${JSON.stringify(log.old_value)} → New: ${JSON.stringify(log.new_value)}`;
+    div.append(top, sub);
+    root.appendChild(div);
+  });
+}
+
+function renderRemovals() {
+  const root = $('remList');
+  root.innerHTML = '';
+  if (!allRemovals.length) {
+    const p = document.createElement('p');
+    p.style.color = 'var(--muted)';
+    p.textContent = 'No removal requests yet.';
+    root.appendChild(p);
+    return;
+  }
+  allRemovals.forEach((r) => {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const left = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = `${r.requester_name} (${r.requester_contact})`;
+    const badge = document.createElement('span');
+    badge.className = `badge ${r.status}`;
+    badge.style.marginLeft = '8px';
+    badge.textContent = r.status;
+    const h = document.createElement('div');
+    h.append(title, badge);
+    const reason = document.createElement('p');
+    reason.style.margin = '6px 0';
+    reason.textContent = r.reason;
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = `Linked submission: ${r.submission_id || 'none'} · ${new Date(r.created_at).toLocaleString()}`;
+    left.append(h, reason, meta);
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    if (r.status === 'open') {
+      if (r.submission_id) {
+        const delSub = document.createElement('button');
+        delSub.className = 'btn danger';
+        delSub.textContent = 'Delete Post & Resolve';
+        delSub.onclick = () => resolveRemoval(r.id, 'resolved', true);
+        actions.appendChild(delSub);
+      }
+      const resBtn = document.createElement('button');
+      resBtn.className = 'btn ok';
+      resBtn.textContent = 'Mark Resolved';
+      resBtn.onclick = () => resolveRemoval(r.id, 'resolved', false);
+      const disBtn = document.createElement('button');
+      disBtn.className = 'btn';
+      disBtn.textContent = 'Dismiss';
+      disBtn.onclick = () => resolveRemoval(r.id, 'dismissed', false);
+      actions.append(resBtn, disBtn);
+    }
+    row.append(left, actions);
+    root.appendChild(row);
+  });
+}
+
+async function resolveRemoval(id, status, deleteSub) {
+  setMsg('remMsg', 'Updating request…');
+  try {
+    await callAdminAction({ action_type: 'resolve_removal', request_id: id, status, delete_submission: deleteSub });
+    setMsg('remMsg', 'Removal request updated.');
+    await refreshAll();
+  } catch (e) {
+    setMsg('remMsg', e.message, true);
+  }
+}
+
+function renderSettings() {
+  if (!currentSettings) return;
+  $('setSupportUrl').value = currentSettings.support_url || '';
+  $('setSupportEnabled').checked = Boolean(currentSettings.support_enabled);
+  $('setEyebrow').value = currentSettings.hero_eyebrow || '';
+  $('setTitle').value = currentSettings.hero_title || '';
+  $('setSubtitle').value = currentSettings.hero_subtitle || '';
+}
+
+['fSearch', 'fStatus', 'fCountry', 'fFrom', 'fTo'].forEach((id) => {
+  $(id).addEventListener('input', renderSubmissions);
+  $(id).addEventListener('change', renderSubmissions);
+});
+
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  setMsg('loginMsg', 'Signing in…');
+  $('loginBtn').disabled = true;
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: $('loginEmail').value.trim(),
+      password: $('loginPass').value,
+    });
+    if (error) {
+      setMsg('loginMsg', error.message, true);
+    } else {
+      setMsg('loginMsg', '');
+      await verifyAndEnterDashboard(data.session);
+    }
+  } finally {
+    $('loginBtn').disabled = false;
+  }
+});
+
+$('logoutBtn').onclick = async () => {
+  await sb.auth.signOut({ scope: 'global' });
+  await verifyAndEnterDashboard(null);
+};
+
+$('refreshBtn').onclick = refreshAll;
+
+$('supporterForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  setMsg('supMsg', 'Saving…');
+  $('supSaveBtn').disabled = true;
+  try {
+    await callAdminAction({
+      action_type: 'update_supporters',
+      confirmed_supporters: Number($('supCountInput').value),
+      note: $('supNoteInput').value.trim() || null,
+    });
+    $('supNoteInput').value = '';
+    setMsg('supMsg', 'Confirmed supporter count saved & logged.');
+    await refreshAll();
+  } catch (err) {
+    setMsg('supMsg', err.message, true);
+  } finally {
+    $('supSaveBtn').disabled = false;
+  }
+});
+
+$('settingsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  setMsg('setMsg', 'Saving…');
+  $('setSaveBtn').disabled = true;
+  try {
+    await callAdminAction({
+      action_type: 'update_settings',
+      support_url: $('setSupportUrl').value.trim(),
+      support_enabled: $('setSupportEnabled').checked,
+      hero_eyebrow: $('setEyebrow').value.trim(),
+      hero_title: $('setTitle').value.trim(),
+      hero_subtitle: $('setSubtitle').value.trim(),
+    });
+    setMsg('setMsg', 'Site settings updated.');
+    await refreshAll();
+  } catch (err) {
+    setMsg('setMsg', err.message, true);
+  } finally {
+    $('setSaveBtn').disabled = false;
+  }
+});
+
+function csvSafe(val) {
+  let s = String(val ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+$('exportCsvBtn').onclick = () => {
+  const headers = ['id', 'display_name', 'country', 'message', 'image_path', 'status', 'created_at', 'approved_at'];
+  const lines = [headers.join(',')];
+  allSubmissions.forEach((s) => {
+    lines.push(headers.map((h) => csvSafe(s[h])).join(','));
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = u;
+  a.download = `million-wall-submissions-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(u);
+};
+
+$('exportJsonBtn').onclick = () => {
+  const payload = {
+    exported_at: new Date().toISOString(),
+    counters: publicCounters,
+    settings: currentSettings,
+    submissions: allSubmissions,
+    audit_logs: allAuditLogs,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = u;
+  a.download = `million-wall-export-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(u);
+};
+
+sb.auth.getSession().then(({ data }) => verifyAndEnterDashboard(data.session));
+</script>
+</body>
+</html>
