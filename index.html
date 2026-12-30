@@ -89,6 +89,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   color:var(--gold-bright);
   background:var(--gold-grad);
   -webkit-background-clip:text;
+  background-clip:text;
   -webkit-text-fill-color:transparent;
 }
 .hero p{max-width:700px;color:#c7cfdb;font-size:18px;margin:0 auto}
@@ -155,7 +156,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   box-shadow:0 6px 18px rgba(216,173,75,.20);
 }
 .payment-option:hover{filter:brightness(1.06)}
-.payment-option span{font-size:12px;font-weight:700;opacity:.85}
+.payment-option span{font-size:12px;font-weight:700;opacity:.85;white-space:nowrap}
 .note{font-size:12px!important;color:var(--muted)!important}
 
 .wall-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
@@ -207,9 +208,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   cursor:zoom-in;
 }
 .tile img{width:100%;height:auto;max-height:360px;object-fit:cover;display:block}
-.tile strong{font-size:14.5px;display:block;color:var(--text)}
+.tile strong{font-size:14.5px;display:block;color:var(--text);overflow-wrap:anywhere}
 .tile p{font-size:13.5px;color:#cdd4df;margin:7px 0 0;overflow-wrap:anywhere;line-height:1.5}
-.tile-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.06)}
+.tile-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;margin-top:12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.06)}
 .tile small{font-size:10px;letter-spacing:.08em;color:var(--gold-bright)}
 [dir="rtl"] .tile small{letter-spacing:0}
 .tile-report{background:none;border:0;color:var(--muted);font-size:11px;cursor:pointer;padding:2px 4px;text-decoration:underline}
@@ -281,7 +282,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </head>
 <body>
 <header class="wrap nav">
-  <a class="brand" href="#home">MILLION <b>WALL</b></a>
+  <a class="brand" href="#home" dir="ltr">MILLION <b>WALL</b></a>
   <nav class="navlinks" aria-label="Main navigation">
     <a href="#wall" data-i18n="navWall">The wall</a>
     <a href="#supportSection" class="nav-sup" data-i18n="navSupport">♥ Support</a>
@@ -320,16 +321,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <div>
         <div class="eyebrow" data-i18n="supEyebrow">Optional support · Keep the wall growing</div>
         <h2 data-i18n="supTitle">Help keep MILLION WALL free for everyone</h2>
-        <p data-i18n="supDesc">Sharing your photo or story on MILLION WALL is completely free. If you enjoy this independent project and would like to help cover server and storage costs as the wall grows, you can optionally support it via Revolut — even a small amount like 20 kr ($2) makes a difference.</p>
-        <p class="note" data-i18n="supDisclaimer">Contributions are voluntary personal support (not charitable donations or tax-deductible) and never buy approval or special visibility. Payment takes place securely on Revolut outside this website.</p>
+        <p data-i18n="supDesc">Sharing your photo or story on MILLION WALL is completely free. If you enjoy this independent project and would like to help cover server and storage costs as the wall grows, you can optionally support it via Stripe — even a small contribution makes a difference.</p>
+        <p class="note" data-i18n="supDisclaimer">Contributions are voluntary personal support (not charitable donations or tax-deductible) and never buy approval or special visibility. Payment takes place securely via Stripe outside this website.</p>
       </div>
       <div class="payment-card" id="support">
-        <div class="payment-title" data-i18n="supCardTitle">Optional support via Revolut</div>
-        <a class="payment-option" id="supportLink" href="https://revolut.me/oudai3yzj" target="_blank" rel="noopener noreferrer">
-          <strong data-i18n="supBtn">Pay by card or Revolut</strong>
-          <span data-i18n="supOpen">Open Revolut ↗</span>
+        <div class="payment-title" data-i18n="supCardTitle">Optional support via Stripe</div>
+        <a class="payment-option" id="supportLink" href="https://buy.stripe.com/6oUfZh3LE20D6WR0xYcMM00" target="_blank" rel="noopener noreferrer">
+          <strong data-i18n="supBtn">Pay by card, Apple Pay or Google Pay</strong>
+          <span data-i18n="supOpen">Open Stripe ↗</span>
         </a>
-        <p class="note" style="margin-top:12px" data-i18n="supVerifyNote">Supporter count is updated manually after the administrator confirms a contribution in Revolut.</p>
+        <p class="note" style="margin-top:12px" data-i18n="supVerifyNote">Supporter count is updated after payment confirmation in Stripe.</p>
       </div>
     </div>
   </section>
@@ -345,7 +346,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
     <div class="wall-stage">
       <div class="wall-grid" id="tiles">
-        <div class="tile"><strong data-i18n="loadingTitle">Loading community wall…</strong><p data-i18n="loadingDesc">Approved photos and stories will appear here.</p><small>COMMUNITY WALL</small></div>
+        <div class="tile"><strong data-i18n="loadingTitle">Loading community wall…</strong><p data-i18n="loadingDesc">Approved photos and stories will appear here.</p><small data-i18n="wallTag">COMMUNITY WALL</small></div>
       </div>
     </div>
     <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
@@ -378,8 +379,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="dialog lightbox">
     <button class="close" data-close-modal="lightboxModal" aria-label="Close">×</button>
     <img id="lbImg" alt="">
-    <strong id="lbMeta" style="display:block;font-size:16px"></strong>
-    <p id="lbText" style="margin:6px 0 0;overflow-wrap:anywhere"></p>
+    <strong id="lbMeta" dir="auto" style="display:block;font-size:16px;overflow-wrap:anywhere"></strong>
+    <p id="lbText" dir="auto" style="margin:6px 0 0;overflow-wrap:anywhere"></p>
   </div>
 </div>
 
@@ -394,13 +395,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <input id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
       <label for="displayName" data-i18n="lblName">Display name or nickname *</label>
-      <input id="displayName" maxlength="50" required data-i18n-ph="phName" placeholder="How should we show your name?">
+      <input id="displayName" dir="auto" maxlength="50" required data-i18n-ph="phName" placeholder="How should we show your name?">
 
       <label for="country" data-i18n="lblCountry">Country (optional)</label>
       <select id="country"></select>
 
       <label for="story" data-i18n="lblStory">Your story or message (optional if you add a photo)</label>
-      <textarea id="story" maxlength="500" data-i18n-ph="phStory" placeholder="Share a thought, moment, dream or message…"></textarea>
+      <textarea id="story" dir="auto" maxlength="500" data-i18n-ph="phStory" placeholder="Share a thought, moment, dream or message…"></textarea>
       <div class="char-count"><span id="storyChars">0</span> / 500</div>
 
       <label for="photo" data-i18n="lblPhoto">Add a photo (optional if you write a story · JPEG, PNG, WebP)</label>
@@ -423,30 +424,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
   <div class="dialog">
     <button class="close" data-close-modal="privacyModal" aria-label="Close">×</button>
-    <h2 id="privacyTitle">Privacy Policy (GDPR)</h2>
-    <p>MILLION WALL is operated as an independent community project based in Sweden. We follow GDPR principles of data minimisation, transparency, and user control.</p>
-    <h3>What we collect</h3>
+    <h2 id="privacyTitle" data-i18n="privTitle">Privacy Policy (GDPR)</h2>
+    <p data-i18n="privIntro">MILLION WALL is operated as an independent community project based in Sweden. We follow GDPR principles of data minimisation, transparency, and user control.</p>
+    <h3 data-i18n="privH1">What we collect</h3>
     <ul>
-      <li><strong>Public submissions:</strong> Your display name/nickname, optional country, optional message, optional photo, and consent timestamp.</li>
-      <li><strong>Photo privacy:</strong> Uploaded photos are resized and stripped of EXIF/GPS location metadata before storage. Pending photos are kept private until approved.</li>
-      <li><strong>Anti-spam protection:</strong> A temporary daily salted hash of your IP address is stored solely to prevent automated spam and deleted automatically after 24 hours.</li>
-      <li><strong>Support payments:</strong> Optional payments are processed externally on Revolut. This site never collects or stores card details.</li>
+      <li data-i18n-html="privLi1HTML"><strong>Public submissions:</strong> Your display name/nickname, optional country, optional message, optional photo, and consent timestamp.</li>
+      <li data-i18n-html="privLi2HTML"><strong>Photo privacy:</strong> Uploaded photos are resized and stripped of EXIF/GPS location metadata before storage. Pending photos are kept private until approved.</li>
+      <li data-i18n-html="privLi3HTML"><strong>Anti-spam protection:</strong> A temporary daily salted hash of your IP address is stored solely to prevent automated spam and deleted automatically after 24 hours.</li>
+      <li data-i18n-html="privLi4HTML"><strong>Support payments:</strong> Optional payments are processed securely via Stripe outside this website. This site never collects or stores card details.</li>
     </ul>
-    <h3>Retention &amp; Your Rights</h3>
-    <p>Approved contributions remain on the community wall until you request removal or the site administrator removes them. Rejected submissions are deleted periodically. Under GDPR, you may request access, correction, or deletion at any time using the "Contact / Request Removal" form.</p>
+    <h3 data-i18n="privH2">Retention &amp; Your Rights</h3>
+    <p data-i18n="privRet">Approved contributions remain on the community wall until you request removal or the site administrator removes them. Rejected submissions are deleted periodically. Under GDPR, you may request access, correction, or deletion at any time using the "Contact / Request Removal" form.</p>
   </div>
 </div>
 
 <div class="modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
   <div class="dialog">
     <button class="close" data-close-modal="termsModal" aria-label="Close">×</button>
-    <h2 id="termsTitle">Terms of Use &amp; Content Guidelines</h2>
+    <h2 id="termsTitle" data-i18n="termTitle">Terms of Use &amp; Content Guidelines</h2>
     <ul>
-      <li><strong>Free participation:</strong> Posting, viewing, and sharing on MILLION WALL is always free.</li>
-      <li><strong>No charity claim:</strong> Optional support via Revolut is personal support for the independent creator—not a charitable donation or tax-deductible contribution. Support does not influence approval or visibility.</li>
-      <li><strong>Rights &amp; ownership:</strong> Only submit photos and stories you own or have explicit permission to share publicly.</li>
-      <li><strong>Protection of minors:</strong> Do not upload identifiable photos of children or minors unless you are the parent or legal guardian and verify consent.</li>
-      <li><strong>Prohibited content:</strong> Hate speech, harassment, illegal material, sexually explicit or exploitative content, private personal data (doxxing), and copyright infringement are strictly prohibited and will be rejected or deleted.</li>
+      <li data-i18n-html="termLi1HTML"><strong>Free participation:</strong> Posting, viewing, and sharing on MILLION WALL is always free.</li>
+      <li data-i18n-html="termLi2HTML"><strong>No charity claim:</strong> Optional support via Stripe is personal support for the independent creator—not a charitable donation or tax-deductible contribution. Support does not influence approval or visibility.</li>
+      <li data-i18n-html="termLi3HTML"><strong>Rights &amp; ownership:</strong> Only submit photos and stories you own or have explicit permission to share publicly.</li>
+      <li data-i18n-html="termLi4HTML"><strong>Protection of minors:</strong> Do not upload identifiable photos of children or minors unless you are the parent or legal guardian and verify consent.</li>
+      <li data-i18n-html="termLi5HTML"><strong>Prohibited content:</strong> Hate speech, harassment, illegal material, sexually explicit or exploitative content, private personal data (doxxing), and copyright infringement are strictly prohibited and will be rejected or deleted.</li>
     </ul>
   </div>
 </div>
@@ -462,13 +463,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <input id="remWebsite" name="website" tabindex="-1" autocomplete="off">
       </div>
       <label for="remName" data-i18n="remLblName">Your name *</label>
-      <input id="remName" maxlength="80" required placeholder="Your name">
+      <input id="remName" dir="auto" maxlength="80" required data-i18n-ph="remPhName" placeholder="Your name">
       <label for="remContact" data-i18n="remLblEmail">Contact email *</label>
-      <input id="remContact" type="email" maxlength="120" required placeholder="you@example.com">
+      <input id="remContact" dir="ltr" type="email" maxlength="120" required placeholder="you@example.com">
       <label for="remSubId" data-i18n="remLblId">Post ID (optional, auto-filled if reporting a post)</label>
-      <input id="remSubId" maxlength="60" placeholder="Optional submission ID">
+      <input id="remSubId" dir="ltr" maxlength="60" data-i18n-ph="remPhId" placeholder="Optional submission ID">
       <label for="remReason" data-i18n="remLblReason">Reason / Message *</label>
-      <textarea id="remReason" maxlength="1000" required placeholder="Please tell us what you would like removed or your message…"></textarea>
+      <textarea id="remReason" dir="auto" maxlength="1000" required data-i18n-ph="remPhReason" placeholder="Please tell us what you would like removed or your message…"></textarea>
       <div id="turnstileRemSlot" style="margin:8px 0"></div>
       <button class="btn primary" id="remBtn" type="submit" data-i18n="remBtn">Send request</button>
       <div class="status" id="remStatus" aria-live="polite"></div>
@@ -480,6 +481,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <script>
 const SUPABASE_URL = 'https://eqtdgrlywcleyxaglwja.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5lLtKdpVjOm9CDFXDS4fmw_4aHnS8yl';
+const STRIPE_SUPPORT_URL = 'https://buy.stripe.com/6oUfZh3LE20D6WR0xYcMM00';
 const TURNSTILE_SITE_KEY = '';
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -487,6 +489,7 @@ const $ = (id) => document.getElementById(id);
 
 const I18N = {
   en: {
+    pageTitle:'MILLION WALL — Share your story',
     navWall:'The wall', navSupport:'♥ Support', heroEyebrow:'One world · Millions of voices',
     heroTitleHTML:'SHARE YOUR PHOTO OR STORY WITH <em>MILLIONS</em> AROUND THE WORLD.',
     heroSubtitle:'Show the world a moment, a thought, a dream or a message. Add a photo or write a short story, connect with people everywhere, and become part of the MILLION WALL community. Joining is free.',
@@ -494,15 +497,16 @@ const I18N = {
     statStories:'APPROVED STORIES & MESSAGES', statPhotos:'APPROVED PHOTOS', statSupporters:'CONFIRMED SUPPORTERS',
     statNote:'Counters show confirmed database records only; no sample or estimated numbers are displayed.',
     supEyebrow:'Optional support · Keep the wall growing', supTitle:'Help keep MILLION WALL free for everyone',
-    supDesc:'Sharing your photo or story on MILLION WALL is completely free. If you enjoy this independent project and would like to help cover server and storage costs as the wall grows, you can optionally support it via Revolut — even a small amount like 20 kr ($2) makes a difference.',
-    supDisclaimer:'Contributions are voluntary personal support (not charitable donations or tax-deductible) and never buy approval or special visibility. Payment takes place securely on Revolut outside this website.',
-    supCardTitle:'Optional support via Revolut', supBtn:'Pay by card or Revolut', supOpen:'Open Revolut ↗',
-    supVerifyNote:'Supporter count is updated manually after the administrator confirms a contribution in Revolut.',
+    supDesc:'Sharing your photo or story on MILLION WALL is completely free. If you enjoy this independent project and would like to help cover server and storage costs as the wall grows, you can optionally support it via Stripe — even a small contribution makes a difference.',
+    supDisclaimer:'Contributions are voluntary personal support (not charitable donations or tax-deductible) and never buy approval or special visibility. Payment takes place securely via Stripe outside this website.',
+    supCardTitle:'Optional support via Stripe', supBtn:'Pay by card, Apple Pay or Google Pay', supOpen:'Open Stripe ↗',
+    supVerifyNote:'Supporter count is updated after payment confirmation in Stripe.',
     wallEyebrow:'A world connected by stories', wallTitle:'The community wall',
     wallIntro:'Photos and stories pinned together by people around the world. Click any photo to view it full size.',
     wallAddBtn:'＋ Add yours to the wall', loadingTitle:'Loading community wall…', loadingDesc:'Approved photos and stories will appear here.',
     emptyTitle:'Be the first to share', emptyDesc:'Your approved photo or story will appear here.',
-    pinnedTag:'PINNED ON WALL', reportBtn:'Report / Remove', loadMore:'Load more stories',
+    wallErrTitle:'Unable to load wall', wallErrDesc:'Please refresh the page in a moment.',
+    wallTag:'COMMUNITY WALL', pinnedTag:'PINNED ON WALL', reportBtn:'Report / Remove', loadMore:'Load more stories',
     prinEyebrow:'Community principles', prinTitle:'Open, simple and respectful.',
     p1Title:'Free to participate', p1Desc:'No payment is required to share a photo, story or message.',
     p2Title:'Respect and safety', p2Desc:"All submissions are reviewed before appearing publicly. Do not share private data, minors' photos without verified guardian consent, or content you do not own.",
@@ -516,10 +520,35 @@ const I18N = {
     lblConsent:'I own this content or have permission to share it, it contains no identifiable photo of a minor without verified parent/guardian consent, and I agree to public display after moderation (see Privacy Policy & Guidelines).',
     btnSubmit:'Submit for review', submitting:'Submitting…',
     remTitle:'Contact / Request Content Removal', remNote:'Use this form to request removal of your photo or story (GDPR takedown), report inappropriate content, or contact the site administrator.',
-    remLblName:'Your name *', remLblEmail:'Contact email *', remLblId:'Post ID (optional, auto-filled if reporting a post)',
-    remLblReason:'Reason / Message *', remBtn:'Send request'
+    remLblName:'Your name *', remPhName:'Your name', remLblEmail:'Contact email *', remLblId:'Post ID (optional, auto-filled if reporting a post)',
+    remPhId:'Optional submission ID', remLblReason:'Reason / Message *', remPhReason:'Please tell us what you would like removed or your message…', remBtn:'Send request',
+    errImgType:'Only JPEG, PNG, or WebP images are supported.',
+    errImgSize:'Please choose an image smaller than 8 MB.',
+    errImgRead:'Could not read this image.',
+    errName:'Please enter a display name.',
+    errContent:'Please add a photo or write a story.',
+    errConsent:'Please confirm the consent checkbox.',
+    errNetwork:'Network error. Please try again.',
+    okSubmit:'Thank you! Your contribution is waiting for review.',
+    okRem:'Your request has been received.',
+    privTitle:'Privacy Policy (GDPR)',
+    privIntro:'MILLION WALL is operated as an independent community project based in Sweden. We follow GDPR principles of data minimisation, transparency, and user control.',
+    privH1:'What we collect',
+    privLi1HTML:'<strong>Public submissions:</strong> Your display name/nickname, optional country, optional message, optional photo, and consent timestamp.',
+    privLi2HTML:'<strong>Photo privacy:</strong> Uploaded photos are resized and stripped of EXIF/GPS location metadata before storage. Pending photos are kept private until approved.',
+    privLi3HTML:'<strong>Anti-spam protection:</strong> A temporary daily salted hash of your IP address is stored solely to prevent automated spam and deleted automatically after 24 hours.',
+    privLi4HTML:'<strong>Support payments:</strong> Optional payments are processed securely via Stripe outside this website. This site never collects or stores card details.',
+    privH2:'Retention & Your Rights',
+    privRet:'Approved contributions remain on the community wall until you request removal or the site administrator removes them. Rejected submissions are deleted periodically. Under GDPR, you may request access, correction, or deletion at any time using the "Contact / Request Removal" form.',
+    termTitle:'Terms of Use & Content Guidelines',
+    termLi1HTML:'<strong>Free participation:</strong> Posting, viewing, and sharing on MILLION WALL is always free.',
+    termLi2HTML:'<strong>No charity claim:</strong> Optional support via Stripe is personal support for the independent creator—not a charitable donation or tax-deductible contribution. Support does not influence approval or visibility.',
+    termLi3HTML:'<strong>Rights &amp; ownership:</strong> Only submit photos and stories you own or have explicit permission to share publicly.',
+    termLi4HTML:'<strong>Protection of minors:</strong> Do not upload identifiable photos of children or minors unless you are the parent or legal guardian and verify consent.',
+    termLi5HTML:'<strong>Prohibited content:</strong> Hate speech, harassment, illegal material, sexually explicit or exploitative content, private personal data (doxxing), and copyright infringement are strictly prohibited and will be rejected or deleted.'
   },
   ar: {
+    pageTitle:'MILLION WALL — شارك قصتك أو صورتك',
     navWall:'الحائط', navSupport:'♥ ادعم المشروع', heroEyebrow:'عالم واحد · ملايين الأصوات',
     heroTitleHTML:'شارك صورتك أو قصتك مع <em>الملايين</em> حول العالم.',
     heroSubtitle:'شارك العالم لحظة، فكرة، حلماً أو رسالة. أضف صورة أو اكتب قصة قصيرة وتواصل مع الناس في كل مكان مجاناً.',
@@ -527,15 +556,16 @@ const I18N = {
     statStories:'القصص والرسائل المعتمدة', statPhotos:'الصور المعتمدة', statSupporters:'الداعمون المؤكدون',
     statNote:'العدادات تعرض الأرقام الحقيقية من قاعدة البيانات فقط ولا توجد أي أرقام وهمية.',
     supEyebrow:'دعم اختياري · ساعد في استمرار الحائط', supTitle:'ساعد في إبقاء MILLION WALL مجانياً للجميع',
-    supDesc:'المشاركة بالصور أو القصص مجانية بالكامل. إذا أعجبك هذا المشروع المستقل وتحب المساهمة في تكاليف التشغيل والتخزين، يمكنك دعمه اختيارياً عبر Revolut — حتى مبلغ بسيط مثل 20 kr ($2) يصنع فرقاً.',
-    supDisclaimer:'المساهمات هي دعم شخصي اختياري (وليست تبرعاً خيرياً)، ولا تشتري أي أولوية أو موافقة تلقائية. يتم الدفع عبر Revolut خارج الموقع.',
-    supCardTitle:'دعم اختياري عبر Revolut', supBtn:'ادفع بالبطاقة أو Revolut', supOpen:'افتح Revolut ↗',
-    supVerifyNote:'يتم تحديث عداد الداعمين يدوياً بعد تأكيد التحويل في Revolut من قبل المدير.',
+    supDesc:'المشاركة بالصور أو القصص مجانية بالكامل. إذا أعجبك هذا المشروع المستقل وتحب المساهمة في تكاليف التشغيل والتخزين، يمكنك دعمه اختيارياً عبر Stripe — حتى مساهمة بسيطة تصنع فرقاً.',
+    supDisclaimer:'المساهمات هي دعم شخصي اختياري (وليست تبرعاً خيرياً)، ولا تشتري أي أولوية أو موافقة تلقائية. يتم الدفع بأمان عبر Stripe خارج الموقع.',
+    supCardTitle:'دعم اختياري عبر Stripe', supBtn:'ادفع بالبطاقة أو Apple Pay', supOpen:'افتح Stripe ↗',
+    supVerifyNote:'يتم تحديث عداد الداعمين بعد تأكيد الدفع في Stripe.',
     wallEyebrow:'عالم يجمعه القصص', wallTitle:'حائط المجتمع',
     wallIntro:'صور وقصص يشاركها الناس من كل أنحاء العالم. اضغط على أي صورة لتكبيرها.',
     wallAddBtn:'＋ أضف مشاركتك للحائط', loadingTitle:'جاري تحميل الحائط…', loadingDesc:'ستظهر الصور والقصص المعتمدة هنا.',
     emptyTitle:'كن أول من يشارك', emptyDesc:'ستظهر صورتك أو قصتك هنا بعد الموافقة.',
-    pinnedTag:'مثبت على الحائط', reportBtn:'تبليغ / طلب حذف', loadMore:'عرض المزيد',
+    wallErrTitle:'تعذر تحميل الحائط', wallErrDesc:'يرجى تحديث الصفحة بعد لحظة.',
+    wallTag:'حائط المجتمع', pinnedTag:'مثبت على الحائط', reportBtn:'تبليغ / طلب حذف', loadMore:'عرض المزيد',
     prinEyebrow:'مبادئ المجتمع', prinTitle:'مفتوح، بسيط، ومحترم.',
     p1Title:'مشاركة مجانية', p1Desc:'لا يُطلب أي دفع لمشاركة صورة أو قصة أو رسالة.',
     p2Title:'الاحترام والأمان', p2Desc:'تتم مراجعة جميع المشاركات قبل نشرها. لا تشارك معلومات خاصة أو صور قاصرين دون موافقة الأهل أو محتوى لا تملكه.',
@@ -549,10 +579,35 @@ const I18N = {
     lblConsent:'أملك هذا المحتوى أو لدي إذن بمشاركته، ولا يحتوي على صورة واضحة لقاصر دون موافقة ولي الأمر، وأوافق على عرضه للعلن بعد المراجعة.',
     btnSubmit:'إرسال للمراجعة', submitting:'جاري الإرسال…',
     remTitle:'تواصل / طلب حذف محتوى', remNote:'استخدم هذا النموذج لطلب حذف صورتك أو قصتك أو للتبليغ عن محتوى مخالف.',
-    remLblName:'الاسم *', remLblEmail:'البريد الإلكتروني للتواصل *', remLblId:'رقم المشاركة (اختياري)',
-    remLblReason:'السبب / الرسالة *', remBtn:'إرسال الطلب'
+    remLblName:'الاسم *', remPhName:'اسمك', remLblEmail:'البريد الإلكتروني للتواصل *', remLblId:'رقم المشاركة (اختياري)',
+    remPhId:'معرّف المشاركة (اختياري)', remLblReason:'السبب / الرسالة *', remPhReason:'اكتب ما تريد حذفه أو رسالتك هنا…', remBtn:'إرسال الطلب',
+    errImgType:'يُسمح فقط بصور JPEG أو PNG أو WebP.',
+    errImgSize:'يرجى اختيار صورة بحجم أصغر من 8 ميغابايت.',
+    errImgRead:'تعذرت قراءة هذه الصورة.',
+    errName:'يرجى إدخال الاسم أو اللقب.',
+    errContent:'يرجى إضافة صورة أو كتابة قصة.',
+    errConsent:'يرجى تأكيد مربع الموافقة.',
+    errNetwork:'حدث خطأ في الشبكة، يرجى المحاولة مرة أخرى.',
+    okSubmit:'شكراً لك! مشاركتك الآن بانتظار المراجعة.',
+    okRem:'تم استلام طلبك بنجاح.',
+    privTitle:'سياسة الخصوصية (GDPR)',
+    privIntro:'يُدار مشروع MILLION WALL كمشروع مجتمعي مستقل مقره في السويد، ونلتزم بمبادئ اللائحة الأوروبية لحماية البيانات (GDPR) من حيث تقليل البيانات والشفافية وتحكم المستخدم.',
+    privH1:'ما الذي نجمعه',
+    privLi1HTML:'<strong>المشاركات العامة:</strong> الاسم أو اللقب الظاهر، البلد (اختياري)، الرسالة (اختيارية)، الصورة (اختيارية)، ووقت الموافقة.',
+    privLi2HTML:'<strong>خصوصية الصور:</strong> يتم تصغير الصور المرفوعة ومسح بيانات الموقع والتفاصيل (EXIF/GPS) تلقائياً قبل التخزين، وتبقى الصور المعلّقة خاصة حتى تتم الموافقة عليها.',
+    privLi3HTML:'<strong>الحماية من السبام:</strong> يُحفظ تجزئة مؤقتة يومية (Hash) لعنوان IP لمنع الرسائل الآلية المزعجة فقط، ويُحذف تلقائياً بعد 24 ساعة.',
+    privLi4HTML:'<strong>مدفوعات الدعم:</strong> تتم معالجة المدفوعات الاختيارية بأمان عبر Stripe خارج هذا الموقع، ولا يجمع الموقع أو يخزن بيانات البطاقات أبداً.',
+    privH2:'الاحتفاظ بالبيانات وحقوقك',
+    privRet:'تبقى المشاركات الموافق عليها على الحائط حتى تطلب حذفها أو يزيلها المدير، وتُحذف المشاركات المرفوضة دورياً. يحق لك بموجب GDPR طلب الوصول لبياناتك أو تعديلها أو حذفها في أي وقت عبر نموذج "تواصل / طلب حذف محتوى".',
+    termTitle:'شروط الاستخدام وإرشادات المحتوى',
+    termLi1HTML:'<strong>مشاركة مجانية:</strong> النشر والتصفح والمشاركة على MILLION WALL مجانية دائماً.',
+    termLi2HTML:'<strong>لا يوجد ادعاء خيري:</strong> الدعم الاختياري عبر Stripe هو دعم شخصي لصاحب المشروع المستقل وليس تبرعاً خيرياً أو معفى من الضرائب، ولا يؤثر على الموافقة أو الظهور.',
+    termLi3HTML:'<strong>الحقوق والملكية:</strong> شارك فقط الصور والقصص التي تملكها أو لديك إذن صريح بنشرها للعلن.',
+    termLi4HTML:'<strong>حماية القاصرين:</strong> يُمنع رفع صور واضحة للأطفال أو القاصرين إلا من قبل الوالدين أو الوصي القانوني مع تأكيد الموافقة.',
+    termLi5HTML:'<strong>المحتوى الممنوع:</strong> خطاب الكراهية، المضايقات، المواد غير القانونية أو الجنسية، نشر البيانات الخاصة للآخرين، وانتهاك حقوق النشر ممنوعة تماماً وسيتم رفضها أو حذفها.'
   },
   sv: {
+    pageTitle:'MILLION WALL — Dela din berättelse',
     navWall:'Väggen', navSupport:'♥ Stöd', heroEyebrow:'En värld · Miljontals röster',
     heroTitleHTML:'DELA DITT FOTO ELLER DIN BERÄTTELSE MED <em>MILJONER</em> RUNT OM I VÄRLDEN.',
     heroSubtitle:'Visa världen ett ögonblick, en tanke, en dröm eller ett budskap. Lägg till ett foto eller skriv en kort berättelse helt gratis.',
@@ -560,15 +615,16 @@ const I18N = {
     statStories:'GODKÄNDA BERÄTTELSER', statPhotos:'GODKÄNDA FOTON', statSupporters:'BEKRÄFTADE STÖDJARE',
     statNote:'Räknarna visar endast bekräftad databasstatistik; inga påhittade siffror visas.',
     supEyebrow:'Valfritt stöd · Håll väggen levande', supTitle:'Hjälp till att hålla MILLION WALL gratis för alla',
-    supDesc:'Att delta är helt gratis. Om du gillar detta oberoende projekt och vill hjälpa till med server- och lagringskostnader kan du frivilligt stödja via Revolut — även 20 kr gör skillnad.',
-    supDisclaimer:'Bidrag är frivilligt personligt stöd (inte välgörenhet) och ger aldrig förtur eller garanterat godkännande. Betalning sker externt via Revolut.',
-    supCardTitle:'Valfritt stöd via Revolut', supBtn:'Betala med kort eller Revolut', supOpen:'Öppna Revolut ↗',
-    supVerifyNote:'Antalet stödjare uppdateras manuellt efter att administratören bekräftat betalningen i Revolut.',
+    supDesc:'Att delta är helt gratis. Om du gillar detta oberoende projekt och vill hjälpa till med server- och lagringskostnader kan du frivilligt stödja via Stripe — även ett litet bidrag gör skillnad.',
+    supDisclaimer:'Bidrag är frivilligt personligt stöd (inte välgörenhet) och ger aldrig förtur eller garanterat godkännande. Betalning sker säkert externt via Stripe.',
+    supCardTitle:'Valfritt stöd via Stripe', supBtn:'Betala med kort eller Apple Pay', supOpen:'Öppna Stripe ↗',
+    supVerifyNote:'Antalet stödjare uppdateras efter bekräftad betalning i Stripe.',
     wallEyebrow:'En värld förenad av berättelser', wallTitle:'Gemenskapens vägg',
     wallIntro:'Foton och berättelser från människor världen över. Klicka på ett foto för att förstora.',
     wallAddBtn:'＋ Lägg till ditt bidrag', loadingTitle:'Laddar väggen…', loadingDesc:'Godkända foton och berättelser visas här.',
     emptyTitle:'Bli först att dela', emptyDesc:'Ditt godkända foto eller berättelse visas här.',
-    pinnedTag:'PÅ VÄGGEN', reportBtn:'Anmäl / Ta bort', loadMore:'Ladda fler',
+    wallErrTitle:'Kunde inte ladda väggen', wallErrDesc:'Vänligen uppdatera sidan om en stund.',
+    wallTag:'GEMENSKAPSVÄGG', pinnedTag:'PÅ VÄGGEN', reportBtn:'Anmäl / Ta bort', loadMore:'Ladda fler',
     prinEyebrow:'Principer', prinTitle:'Öppet, enkelt och respektfullt.',
     p1Title:'Gratis att delta', p1Desc:'Ingen betalning krävs för att dela foto eller text.',
     p2Title:'Respekt och säkerhet', p2Desc:'Alla bidrag granskas innan publicering. Dela inte privata uppgifter eller bilder på minderåriga utan vårdnadshavares samtycke.',
@@ -582,10 +638,35 @@ const I18N = {
     lblConsent:'Jag äger innehållet eller har tillstånd att dela det, inga identifierbara minderåriga utan samtycke, och jag godkänner publicering efter granskning.',
     btnSubmit:'Skicka för granskning', submitting:'Skickar…',
     remTitle:'Kontakt / Begär borttagning', remNote:'Använd formuläret för att begära radering (GDPR) eller kontakta administratören.',
-    remLblName:'Ditt namn *', remLblEmail:'E-postadress *', remLblId:'Inläggs-ID (valfritt)',
-    remLblReason:'Orsak / Meddelande *', remBtn:'Skicka begäran'
+    remLblName:'Ditt namn *', remPhName:'Ditt namn', remLblEmail:'E-postadress *', remLblId:'Inläggs-ID (valfritt)',
+    remPhId:'Valfritt inläggs-ID', remLblReason:'Orsak / Meddelande *', remPhReason:'Berätta vad du vill ta bort eller skriv ditt meddelande…', remBtn:'Skicka begäran',
+    errImgType:'Endast JPEG-, PNG- eller WebP-bilder stöds.',
+    errImgSize:'Välj en bild som är mindre än 8 MB.',
+    errImgRead:'Kunde inte läsa bilden.',
+    errName:'Ange ett visningsnamn.',
+    errContent:'Lägg till ett foto eller skriv en berättelse.',
+    errConsent:'Bekräfta samtyckesrutan.',
+    errNetwork:'Nätverksfel. Försök igen.',
+    okSubmit:'Tack! Ditt bidrag väntar på granskning.',
+    okRem:'Din begäran har tagits emot.',
+    privTitle:'Integritetspolicy (GDPR)',
+    privIntro:'MILLION WALL drivs som ett oberoende projekt baserat i Sverige. Vi följer GDPR-principer om dataminimering, transparens och användarkontroll.',
+    privH1:'Vad vi samlar in',
+    privLi1HTML:'<strong>Offentliga bidrag:</strong> Ditt visningsnamn, valfritt land, valfritt meddelande, valfritt foto och tidpunkt för samtycke.',
+    privLi2HTML:'<strong>Fotointegritet:</strong> Uppladdade foton skalas ned och rensas från EXIF/GPS-platsdata före lagring. Väntande foton hålls privata tills de godkänns.',
+    privLi3HTML:'<strong>Spamskydd:</strong> En tillfällig daglig saltad hash av din IP-adress sparas endast för att förhindra automatiskt spam och raderas automatiskt efter 24 timmar.',
+    privLi4HTML:'<strong>Stödbetalningar:</strong> Valfritt stöd hanteras säkert via Stripe utanför denna webbplats. Webbplatsen samlar aldrig in kortuppgifter.',
+    privH2:'Lagring & Dina rättigheter',
+    privRet:'Godkända bidrag finns kvar på väggen tills du begär radering eller administratören tar bort dem. Avvisade bidrag raderas regelbundet. Enligt GDPR kan du när som helst begära tillgång, rättelse eller radering via formuläret "Kontakt / Begär radering".',
+    termTitle:'Användarvillkor & Riktlinjer',
+    termLi1HTML:'<strong>Gratis deltagande:</strong> Att posta, visa och dela på MILLION WALL är alltid gratis.',
+    termLi2HTML:'<strong>Ingen välgörenhet:</strong> Valfritt stöd via Stripe är personligt stöd till skaparen—inte en välgörenhetsgåva och påverkar aldrig godkännande eller synlighet.',
+    termLi3HTML:'<strong>Rättigheter:</strong> Dela endast foton och berättelser du äger eller har uttryckligt tillstånd att publicera.',
+    termLi4HTML:'<strong>Skydd av minderåriga:</strong> Ladda inte upp identifierbara foton på barn eller minderåriga utan vårdnadshavares bekräftade samtycke.',
+    termLi5HTML:'<strong>Förbjudet innehåll:</strong> Hatpropaganda, trakasserier, olagligt material, sexuellt explicit innehåll, privata personuppgifter och upphovsrättsintrång är strängt förbjudet.'
   },
   de: {
+    pageTitle:'MILLION WALL — Teile deine Geschichte',
     navWall:'Die Wand', navSupport:'♥ Unterstützen', heroEyebrow:'Eine Welt · Millionen Stimmen',
     heroTitleHTML:'TEILE DEIN FOTO ODER DEINE GESCHICHTE MIT <em>MILLIONEN</em> WELTWEIT.',
     heroSubtitle:'Zeige der Welt einen Moment, Gedanken oder Traum. Lade ein Foto hoch oder schreibe eine kurze Geschichte — kostenlos.',
@@ -593,15 +674,16 @@ const I18N = {
     statStories:'FREIGEGEBENE TEXTE', statPhotos:'FREIGEGEBENE FOTOS', statSupporters:'BESTÄTIGTE UNTERSTÜTZER',
     statNote:'Zähler zeigen nur echte Datenbankeinträge.',
     supEyebrow:'Freiwillige Unterstützung', supTitle:'Hilf mit, MILLION WALL kostenlos zu halten',
-    supDesc:'Die Teilnahme ist kostenlos. Wenn dir das Projekt gefällt, kannst du es freiwillig über Revolut unterstützen — auch ein kleiner Beitrag hilft.',
-    supDisclaimer:'Freiwillige persönliche Unterstützung (keine Spendenquittung), kein Einfluss auf Freigabe.',
-    supCardTitle:'Unterstützung via Revolut', supBtn:'Mit Karte oder Revolut zahlen', supOpen:'Revolut öffnen ↗',
-    supVerifyNote:'Die Anzahl wird manuell nach Prüfung in Revolut aktualisiert.',
+    supDesc:'Die Teilnahme ist kostenlos. Wenn dir das Projekt gefällt, kannst du es freiwillig über Stripe unterstützen — auch ein kleiner Beitrag hilft.',
+    supDisclaimer:'Freiwillige persönliche Unterstützung (keine Spendenquittung), kein Einfluss auf Freigabe. Zahlung erfolgt sicher extern über Stripe.',
+    supCardTitle:'Unterstützung via Stripe', supBtn:'Mit Karte oder Apple Pay zahlen', supOpen:'Stripe öffnen ↗',
+    supVerifyNote:'Die Anzahl wird nach Zahlungsbestätigung in Stripe aktualisiert.',
     wallEyebrow:'Weltweit verbunden', wallTitle:'Die Community-Wand',
     wallIntro:'Fotos und Geschichten aus aller Welt. Klicke auf ein Foto zum Vergrößern.',
     wallAddBtn:'＋ Beitrag hinzufügen', loadingTitle:'Wird geladen…', loadingDesc:'Freigegebene Beiträge erscheinen hier.',
     emptyTitle:'Sei der Erste', emptyDesc:'Dein freigegebener Beitrag erscheint hier.',
-    pinnedTag:'AN DER WAND', reportBtn:'Melden / Entfernen', loadMore:'Mehr laden',
+    wallErrTitle:'Wand konnte nicht geladen werden', wallErrDesc:'Bitte lade die Seite gleich neu.',
+    wallTag:'COMMUNITY-WAND', pinnedTag:'AN DER WAND', reportBtn:'Melden / Entfernen', loadMore:'Mehr laden',
     prinEyebrow:'Prinzipien', prinTitle:'Offen, einfach und respektvoll.',
     p1Title:'Kostenlos', p1Desc:'Keine Zahlung nötig.', p2Title:'Sicherheit', p2Desc:'Alle Beiträge werden vor Veröffentlichung geprüft.',
     p3Title:'Deine Wahl', p3Desc:'Du kannst jederzeit die Löschung beantragen.',
@@ -614,9 +696,35 @@ const I18N = {
     lblConsent:'Ich besitze die Rechte an diesem Inhalt, keine Minderjährigen ohne Einwilligung, und stimme der Veröffentlichung nach Prüfung zu.',
     btnSubmit:'Zur Prüfung senden', submitting:'Wird gesendet…',
     remTitle:'Kontakt / Löschung beantragen', remNote:'Beantrage hier die Löschung deines Beitrags (DSGVO).',
-    remLblName:'Dein Name *', remLblEmail:'E-Mail *', remLblId:'Beitrags-ID (optional)', remLblReason:'Grund / Nachricht *', remBtn:'Anfrage senden'
+    remLblName:'Dein Name *', remPhName:'Dein Name', remLblEmail:'E-Mail *', remLblId:'Beitrags-ID (optional)',
+    remPhId:'Optionale Beitrags-ID', remLblReason:'Grund / Nachricht *', remPhReason:'Bitte beschreibe dein Anliegen…', remBtn:'Anfrage senden',
+    errImgType:'Es werden nur JPEG-, PNG- oder WebP-Bilder unterstützt.',
+    errImgSize:'Bitte wähle ein Bild unter 8 MB.',
+    errImgRead:'Dieses Bild konnte nicht gelesen werden.',
+    errName:'Bitte gib einen Anzeigenamen ein.',
+    errContent:'Bitte füge ein Foto hinzu oder schreibe eine Geschichte.',
+    errConsent:'Bitte bestätige das Zustimmungsfeld.',
+    errNetwork:'Netzwerkfehler. Bitte erneut versuchen.',
+    okSubmit:'Danke! Dein Beitrag wartet auf Prüfung.',
+    okRem:'Deine Anfrage wurde erhalten.',
+    privTitle:'Datenschutzerklärung (DSGVO)',
+    privIntro:'MILLION WALL ist ein unabhängiges Community-Projekt mit Sitz in Schweden. Wir folgen den DSGVO-Grundsätzen der Datenminimierung und Transparenz.',
+    privH1:'Welche Daten wir erheben',
+    privLi1HTML:'<strong>Öffentliche Beiträge:</strong> Anzeigename, optionales Land, optionale Nachricht, optionales Foto und Zeitpunkt der Einwilligung.',
+    privLi2HTML:'<strong>Foto-Datenschutz:</strong> Hochgeladene Fotos werden verkleinert und vor dem Speichern von EXIF/GPS-Standortdaten bereinigt.',
+    privLi3HTML:'<strong>Spam-Schutz:</strong> Ein täglicher, gesalzener Hash der IP-Adresse wird nur zur Spam-Abwehr gespeichert und nach 24 Stunden gelöscht.',
+    privLi4HTML:'<strong>Unterstützung:</strong> Freiwillige Zahlungen werden sicher extern über Stripe abgewickelt. Diese Website speichert keine Kartendaten.',
+    privH2:'Speicherdauer & Rechte',
+    privRet:'Freigegebene Beiträge bleiben sichtbar, bis du deren Löschung beantragst. Du kannst jederzeit Auskunft oder Löschung über das Formular „Kontakt / Löschung“ anfordern.',
+    termTitle:'Nutzungsbedingungen & Richtlinien',
+    termLi1HTML:'<strong>Kostenlose Teilnahme:</strong> Das Teilen und Ansehen auf MILLION WALL ist immer kostenlos.',
+    termLi2HTML:'<strong>Keine Wohltätigkeit:</strong> Freiwillige Unterstützung via Stripe ist persönliche Unterstützung und beeinflusst niemals die Freigabe.',
+    termLi3HTML:'<strong>Rechte:</strong> Teile nur Inhalte, an denen du die Rechte besitzt.',
+    termLi4HTML:'<strong>Jugendschutz:</strong> Keine erkennbaren Fotos von Minderjährigen ohne nachweisliche Zustimmung der Erziehungsberechtigten.',
+    termLi5HTML:'<strong>Verbotene Inhalte:</strong> Hassrede, Belästigung, illegale oder sexuell explizite Inhalte, private Daten (Doxxing) und Urheberrechtsverstöße sind streng verboten.'
   },
   fr: {
+    pageTitle:'MILLION WALL — Partagez votre histoire',
     navWall:'Le mur', navSupport:'♥ Soutenir', heroEyebrow:'Un monde · Des millions de voix',
     heroTitleHTML:'PARTAGEZ VOTRE PHOTO OU HISTOIRE AVEC DES <em>MILLIONS</em> DE PERSONNES.',
     heroSubtitle:'Partagez un moment, une pensée ou un message avec le monde entier. La participation est gratuite.',
@@ -624,15 +732,16 @@ const I18N = {
     statStories:'HISTOIRES APPROUVÉES', statPhotos:'PHOTOS APPROUVÉES', statSupporters:'SOUTIENS CONFIRMÉS',
     statNote:'Les compteurs affichent uniquement les données réelles.',
     supEyebrow:'Soutien optionnel', supTitle:'Aidez à garder MILLION WALL gratuit',
-    supDesc:'Participer est entièrement gratuit. Vous pouvez soutenir ce projet indépendant via Revolut si vous le souhaitez.',
-    supDisclaimer:'Soutien personnel volontaire (non caritatif), sans influence sur la modération.',
-    supCardTitle:'Soutien via Revolut', supBtn:'Payer par carte ou Revolut', supOpen:'Ouvrir Revolut ↗',
-    supVerifyNote:'Mis à jour manuellement après vérification sur Revolut.',
+    supDesc:'Participer est entièrement gratuit. Vous pouvez soutenir ce projet indépendant via Stripe si vous le souhaitez — même une petite contribution aide.',
+    supDisclaimer:'Soutien personnel volontaire (non caritatif), sans influence sur la modération. Paiement sécurisé via Stripe hors du site.',
+    supCardTitle:'Soutien via Stripe', supBtn:'Payer par carte ou Apple Pay', supOpen:'Ouvrir Stripe ↗',
+    supVerifyNote:'Mis à jour après confirmation du paiement sur Stripe.',
     wallEyebrow:'Connectés par nos histoires', wallTitle:'Le mur communautaire',
     wallIntro:'Photos et récits du monde entier. Cliquez sur une photo pour l’agrandir.',
     wallAddBtn:'＋ Ajouter au mur', loadingTitle:'Chargement…', loadingDesc:'Les contributions approuvées apparaîtront ici.',
     emptyTitle:'Soyez le premier', emptyDesc:'Votre contribution apparaîtra ici après validation.',
-    pinnedTag:'SUR LE MUR', reportBtn:'Signaler / Retirer', loadMore:'Charger plus',
+    wallErrTitle:'Impossible de charger le mur', wallErrDesc:'Veuillez actualiser la page dans un instant.',
+    wallTag:'MUR COMMUNAUTAIRE', pinnedTag:'SUR LE MUR', reportBtn:'Signaler / Retirer', loadMore:'Charger plus',
     prinEyebrow:'Nos principes', prinTitle:'Ouvert, simple et respectueux.',
     p1Title:'Gratuit', p1Desc:'Aucun paiement requis.', p2Title:'Sécurité', p2Desc:'Tout contenu est modéré avant publication.',
     p3Title:'Votre choix', p3Desc:'Vous pouvez demander la suppression à tout moment.',
@@ -645,9 +754,35 @@ const I18N = {
     lblConsent:'Je détiens les droits sur ce contenu, aucune photo de mineur sans accord parental, et j’accepte la publication après modération.',
     btnSubmit:'Envoyer pour révision', submitting:'Envoi…',
     remTitle:'Contact / Demande de suppression', remNote:'Utilisez ce formulaire pour demander le retrait d’un contenu (RGPD).',
-    remLblName:'Votre nom *', remLblEmail:'E-mail *', remLblId:'ID du post (optionnel)', remLblReason:'Raison / Message *', remBtn:'Envoyer'
+    remLblName:'Votre nom *', remPhName:'Votre nom', remLblEmail:'E-mail *', remLblId:'ID du post (optionnel)',
+    remPhId:'ID de publication (optionnel)', remLblReason:'Raison / Message *', remPhReason:'Expliquez ce que vous souhaitez retirer ou votre message…', remBtn:'Envoyer',
+    errImgType:'Seules les images JPEG, PNG ou WebP sont acceptées.',
+    errImgSize:'Veuillez choisir une image inférieure à 8 Mo.',
+    errImgRead:'Impossible de lire cette image.',
+    errName:'Veuillez saisir un nom affiché.',
+    errContent:'Veuillez ajouter une photo ou écrire une histoire.',
+    errConsent:'Veuillez cocher la case de consentement.',
+    errNetwork:'Erreur réseau. Veuillez réessayer.',
+    okSubmit:'Merci ! Votre contribution est en attente de modération.',
+    okRem:'Votre demande a bien été reçue.',
+    privTitle:'Politique de confidentialité (RGPD)',
+    privIntro:'MILLION WALL est un projet communautaire indépendant basé en Suède, conforme aux principes du RGPD.',
+    privH1:'Données collectées',
+    privLi1HTML:'<strong>Publications :</strong> Nom affiché, pays optionnel, message optionnel, photo optionnelle et horodatage du consentement.',
+    privLi2HTML:'<strong>Confidentialité des photos :</strong> Les photos sont redimensionnées et nettoyées de leurs métadonnées EXIF/GPS avant stockage.',
+    privLi3HTML:'<strong>Protection anti-spam :</strong> Un hachage quotidien temporaire de votre IP est utilisé uniquement contre le spam et supprimé après 24 heures.',
+    privLi4HTML:'<strong>Paiements :</strong> Les soutiens via Stripe sont traités hors du site. Aucune donnée bancaire n’est collectée ici.',
+    privH2:'Conservation & Vos droits',
+    privRet:'Les publications approuvées restent en ligne jusqu’à votre demande de retrait. Vous pouvez demander la suppression à tout moment via « Contact / Suppression ».',
+    termTitle:'Conditions d’utilisation',
+    termLi1HTML:'<strong>Gratuité :</strong> Publier et consulter sur MILLION WALL est toujours gratuit.',
+    termLi2HTML:'<strong>Pas de don caritatif :</strong> Le soutien via Stripe est personnel et n’influence ni la modération ni la visibilité.',
+    termLi3HTML:'<strong>Droits :</strong> Ne publiez que des contenus dont vous détenez les droits.',
+    termLi4HTML:'<strong>Mineurs :</strong> Aucune photo identifiable de mineur sans consentement parental vérifié.',
+    termLi5HTML:'<strong>Contenus interdits :</strong> Propos haineux, harcèlement, contenus illégaux ou sexuellement explicites, doxxing et violation de droits d’auteur sont strictement interdits.'
   },
   es: {
+    pageTitle:'MILLION WALL — Comparte tu historia',
     navWall:'El muro', navSupport:'♥ Apoyar', heroEyebrow:'Un mundo · Millones de voces',
     heroTitleHTML:'COMPARTE TU FOTO O HISTORIA CON <em>MILLONES</em> EN TODO EL MUNDO.',
     heroSubtitle:'Muestra al mundo un momento, un pensamiento o un mensaje. Participar es gratis.',
@@ -655,15 +790,16 @@ const I18N = {
     statStories:'HISTORIAS APROBADAS', statPhotos:'FOTOS APROBADAS', statSupporters:'APOYOS CONFIRMADOS',
     statNote:'Los contadores muestran solo registros reales.',
     supEyebrow:'Apoyo opcional', supTitle:'Ayuda a mantener MILLION WALL gratis',
-    supDesc:'Participar es totalmente gratis. Si quieres apoyar este proyecto independiente, puedes hacerlo opcionalmente vía Revolut.',
-    supDisclaimer:'Apoyo personal voluntario (no benéfico), no garantiza aprobación ni visibilidad.',
-    supCardTitle:'Apoyo vía Revolut', supBtn:'Pagar con tarjeta o Revolut', supOpen:'Abrir Revolut ↗',
-    supVerifyNote:'Actualizado manualmente tras verificar el pago en Revolut.',
+    supDesc:'Participar es totalmente gratis. Si quieres apoyar este proyecto independiente, puedes hacerlo opcionalmente vía Stripe — cualquier aporte ayuda.',
+    supDisclaimer:'Apoyo personal voluntario (no benéfico), no garantiza aprobación ni visibilidad. Pago seguro externo a través de Stripe.',
+    supCardTitle:'Apoyo vía Stripe', supBtn:'Pagar con tarjeta o Apple Pay', supOpen:'Abrir Stripe ↗',
+    supVerifyNote:'Actualizado tras confirmar el pago en Stripe.',
     wallEyebrow:'Conectados por historias', wallTitle:'El muro de la comunidad',
     wallIntro:'Fotos e historias de todo el mundo. Haz clic en cualquier foto para ampliarla.',
     wallAddBtn:'＋ Añadir al muro', loadingTitle:'Cargando…', loadingDesc:'Las publicaciones aprobadas aparecerán aquí.',
     emptyTitle:'Sé el primero', emptyDesc:'Tu publicación aparecerá aquí tras la revisión.',
-    pinnedTag:'EN EL MURO', reportBtn:'Reportar / Eliminar', loadMore:'Cargar más',
+    wallErrTitle:'No se pudo cargar el muro', wallErrDesc:'Por favor, recarga la página en un momento.',
+    wallTag:'MURO COMUNITARIO', pinnedTag:'EN EL MURO', reportBtn:'Reportar / Eliminar', loadMore:'Cargar más',
     prinEyebrow:'Principios', prinTitle:'Abierto, simple y respetuoso.',
     p1Title:'Gratis', p1Desc:'Sin pagos obligatorios.', p2Title:'Seguridad', p2Desc:'Todo contenido se revisa antes de publicarse.',
     p3Title:'Tu elección', p3Desc:'Puedes solicitar la eliminación en cualquier momento.',
@@ -676,9 +812,35 @@ const I18N = {
     lblConsent:'Soy dueño del contenido o tengo permiso, sin fotos de menores sin consentimiento, y acepto la publicación tras moderación.',
     btnSubmit:'Enviar a revisión', submitting:'Enviando…',
     remTitle:'Contacto / Solicitar eliminación', remNote:'Usa este formulario para solicitar la eliminación de contenido.',
-    remLblName:'Tu nombre *', remLblEmail:'Correo *', remLblId:'ID de publicación (opcional)', remLblReason:'Motivo / Mensaje *', remBtn:'Enviar solicitud'
+    remLblName:'Tu nombre *', remPhName:'Tu nombre', remLblEmail:'Correo *', remLblId:'ID de publicación (opcional)',
+    remPhId:'ID opcional', remLblReason:'Motivo / Mensaje *', remPhReason:'Indícanos qué deseas eliminar o tu mensaje…', remBtn:'Enviar solicitud',
+    errImgType:'Solo se admiten imágenes JPEG, PNG o WebP.',
+    errImgSize:'Elige una imagen menor de 8 MB.',
+    errImgRead:'No se pudo leer esta imagen.',
+    errName:'Por favor, introduce un nombre.',
+    errContent:'Añade una foto o escribe una historia.',
+    errConsent:'Confirma la casilla de consentimiento.',
+    errNetwork:'Error de red. Inténtalo de nuevo.',
+    okSubmit:'¡Gracias! Tu aporte está pendiente de revisión.',
+    okRem:'Hemos recibido tu solicitud.',
+    privTitle:'Política de Privacidad (RGPD)',
+    privIntro:'MILLION WALL es un proyecto comunitario independiente con sede en Suecia que sigue los principios de minimización y control del RGPD.',
+    privH1:'Qué recopilamos',
+    privLi1HTML:'<strong>Publicaciones:</strong> Nombre visible, país opcional, mensaje opcional, foto opcional y fecha de consentimiento.',
+    privLi2HTML:'<strong>Privacidad de fotos:</strong> Las fotos se redimensionan y se eliminan los metadatos EXIF/GPS antes de guardarlas.',
+    privLi3HTML:'<strong>Protección antispam:</strong> Se guarda un hash diario temporal de tu IP solo para evitar spam y se elimina tras 24 horas.',
+    privLi4HTML:'<strong>Pagos de apoyo:</strong> Se procesan externamente en Stripe. Este sitio nunca guarda datos de tarjetas.',
+    privH2:'Retención y tus derechos',
+    privRet:'Puedes solicitar acceso o eliminación en cualquier momento mediante el formulario «Contacto / Eliminar».',
+    termTitle:'Términos de Uso y Normas',
+    termLi1HTML:'<strong>Gratis:</strong> Publicar y ver contenido en MILLION WALL es siempre gratuito.',
+    termLi2HTML:'<strong>Sin fines benéficos:</strong> El apoyo vía Stripe es personal y no influye en la aprobación.',
+    termLi3HTML:'<strong>Propiedad:</strong> Publica solo contenido propio o con permiso.',
+    termLi4HTML:'<strong>Menores:</strong> Prohibido subir fotos identificables de menores sin consentimiento de los tutores.',
+    termLi5HTML:'<strong>Contenido prohibido:</strong> Discurso de odio, acoso, material ilegal o sexualmente explícito, datos privados y violación de copyright.'
   },
   tr: {
+    pageTitle:'MILLION WALL — Hikayeni paylaş',
     navWall:'Duvar', navSupport:'♥ Destek Ol', heroEyebrow:'Tek dünya · Milyonlarca ses',
     heroTitleHTML:'FOTOĞRAFINI VEYA HİKAYENİ DÜNYADAKİ <em>MİLYONLARLA</em> PAYLAŞ.',
     heroSubtitle:'Dünyaya bir anını, düşünceni veya mesajını göster. Katılım tamamen ücretsizdir.',
@@ -686,15 +848,16 @@ const I18N = {
     statStories:'ONAYLI HİKAYELER', statPhotos:'ONAYLI FOTOĞRAFLAR', statSupporters:'ONAYLANAN DESTEKÇİLER',
     statNote:'Sayaçlar yalnızca gerçek veritabanı kayıtlarını gösterir.',
     supEyebrow:'İsteğe bağlı destek', supTitle:'MILLION WALL’un ücretsiz kalmasına destek ol',
-    supDesc:'Paylaşım yapmak tamamen ücretsizdir. İstersen Revolut üzerinden isteğe bağlı destek olabilirsin.',
-    supDisclaimer:'Gönüllü kişisel destektir, bağış değildir ve onay sürecini etkilemez.',
-    supCardTitle:'Revolut ile destek', supBtn:'Kart veya Revolut ile öde', supOpen:'Revolut’u Aç ↗',
-    supVerifyNote:'Revolut ödemesi doğrulandıktan sonra manuel güncellenir.',
+    supDesc:'Paylaşım yapmak tamamen ücretsizdir. İstersen Stripe üzerinden isteğe bağlı destek olabilirsin — küçük bir katkı bile fark yaratır.',
+    supDisclaimer:'Gönüllü kişisel destektir, bağış değildir ve onay sürecini etkilemez. Ödeme Stripe üzerinden güvenle gerçekleşir.',
+    supCardTitle:'Stripe ile destek', supBtn:'Kart veya Apple Pay ile öde', supOpen:'Stripe’ı Aç ↗',
+    supVerifyNote:'Ödeme Stripe’ta doğrulandıktan sonra güncellenir.',
     wallEyebrow:'Hikayelerle bağlanan dünya', wallTitle:'Topluluk duvarı',
     wallIntro:'Dünyanın dört bir yanından fotoğraflar ve hikayeler. Büyütmek için fotoğrafa tıkla.',
     wallAddBtn:'＋ Duvara ekle', loadingTitle:'Yükleniyor…', loadingDesc:'Onaylı paylaşımlar burada görünür.',
     emptyTitle:'İlk paylaşan sen ol', emptyDesc:'Onaylandıktan sonra burada görünecektir.',
-    pinnedTag:'DUVARDA', reportBtn:'Bildir / Kaldır', loadMore:'Daha fazla yükle',
+    wallErrTitle:'Duvar yüklenemedi', wallErrDesc:'Lütfen biraz sonra sayfayı yenileyin.',
+    wallTag:'TOPLULUK DUVARI', pinnedTag:'DUVARDA', reportBtn:'Bildir / Kaldır', loadMore:'Daha fazla yükle',
     prinEyebrow:'İlkelerimiz', prinTitle:'Açık, basit ve saygılı.',
     p1Title:'Ücretsiz', p1Desc:'Katılım için ödeme gerekmez.', p2Title:'Güvenlik', p2Desc:'Tüm gönderiler yayınlanmadan önce incelenir.',
     p3Title:'Senin seçimin', p3Desc:'İstediğin zaman kaldırılmasını talep edebilirsin.',
@@ -707,7 +870,32 @@ const I18N = {
     lblConsent:'İçeriğin haklarına sahibim, izinsiz reşit olmayan fotoğrafı içermiyor ve inceleme sonrası yayınlanmasını kabul ediyorum.',
     btnSubmit:'İncelemeye gönder', submitting:'Gönderiliyor…',
     remTitle:'İletişim / İçerik Kaldırma', remNote:'İçeriğinizin kaldırılmasını talep etmek için formu doldurun.',
-    remLblName:'Adınız *', remLblEmail:'E-posta *', remLblId:'Gönderi ID (isteğe bağlı)', remLblReason:'Sebep / Mesaj *', remBtn:'Gönder'
+    remLblName:'Adınız *', remPhName:'Adınız', remLblEmail:'E-posta *', remLblId:'Gönderi ID (isteğe bağlı)',
+    remPhId:'İsteğe bağlı gönderi ID', remLblReason:'Sebep / Mesaj *', remPhReason:'Kaldırılmasını istediğiniz içeriği veya mesajınızı yazın…', remBtn:'Gönder',
+    errImgType:'Yalnızca JPEG, PNG veya WebP görselleri desteklenir.',
+    errImgSize:'Lütfen 8 MB’dan küçük bir görsel seçin.',
+    errImgRead:'Bu görsel okunamadı.',
+    errName:'Lütfen bir görünen ad girin.',
+    errContent:'Lütfen bir fotoğraf ekleyin veya hikaye yazın.',
+    errConsent:'Lütfen onay kutusunu işaretleyin.',
+    errNetwork:'Ağ hatası. Lütfen tekrar deneyin.',
+    okSubmit:'Teşekkürler! Paylaşımınız inceleme bekliyor.',
+    okRem:'Talebiniz alındı.',
+    privTitle:'Gizlilik Politikası (GDPR)',
+    privIntro:'MILLION WALL, İsveç merkezli bağımsız bir topluluk projesidir ve GDPR veri minimizasyonu ilkelerine uyar.',
+    privH1:'Neleri topluyoruz',
+    privLi1HTML:'<strong>Herkese açık gönderiler:</strong> Görünen ad, isteğe bağlı ülke, mesaj, fotoğraf ve onay zamanı.',
+    privLi2HTML:'<strong>Fotoğraf gizliliği:</strong> Fotoğraflar yeniden boyutlandırılır ve EXIF/GPS konum verileri saklanmadan önce temizlenir.',
+    privLi3HTML:'<strong>Spam koruması:</strong> Yalnızca spam’i önlemek için IP adresinizin günlük geçici özeti tutulur ve 24 saat sonra silinir.',
+    privLi4HTML:'<strong>Destek ödemeleri:</strong> Stripe üzerinden site dışında işlenir; kart bilgileri asla burada saklanmaz.',
+    privH2:'Saklama ve Haklarınız',
+    privRet:'Onaylı içerikler siz kaldırma talep edene kadar duvarda kalır. İstediğiniz zaman «İletişim / Kaldırma Talebi» formundan silme isteyebilirsiniz.',
+    termTitle:'Kullanım Şartları ve Kurallar',
+    termLi1HTML:'<strong>Ücretsiz katılım:</strong> MILLION WALL’da paylaşım yapmak her zaman ücretsizdir.',
+    termLi2HTML:'<strong>Bağış değildir:</strong> Stripe desteği kişisel bir destektir; onay sürecini etkilemez.',
+    termLi3HTML:'<strong>Haklar:</strong> Yalnızca haklarına sahip olduğunuz içerikleri paylaşın.',
+    termLi4HTML:'<strong>Reşit olmayanlar:</strong> Veli izni olmadan çocuklara ait tanınabilir fotoğraflar yüklemeyin.',
+    termLi5HTML:'<strong>Yasaklı içerikler:</strong> Nefret söylemi, taciz, yasa dışı veya müstehcen içerik, kişisel veri paylaşımı ve telif ihlali kesinlikle yasaktır.'
   }
 };
 
@@ -730,13 +918,45 @@ function detectInitialLang() {
   return 'en';
 }
 
+function tStr(key) {
+  const t = I18N[currentLang] || I18N.en;
+  return t[key] || I18N.en[key] || '';
+}
+
 let currentLang = detectInitialLang();
 let customSettingsCache = null;
+let countryEnToCode = null;
+
+function getCountryCodeMap() {
+  if (!countryEnToCode) {
+    countryEnToCode = new Map();
+    try {
+      const enNames = new Intl.DisplayNames(['en'], { type: 'region' });
+      COUNTRY_CODES.forEach((cc) => {
+        const n = enNames.of(cc);
+        if (n) countryEnToCode.set(n.toLowerCase(), cc);
+      });
+    } catch {}
+  }
+  return countryEnToCode;
+}
+
+function getCountryDisplayName(enCountryName, lang) {
+  if (!enCountryName) return '';
+  const cc = getCountryCodeMap().get(String(enCountryName).trim().toLowerCase());
+  if (!cc) return enCountryName;
+  try {
+    const localNames = new Intl.DisplayNames([lang], { type: 'region' });
+    const loc = localNames.of(cc) || enCountryName;
+    return `${flagEmoji(cc)} ${loc}`;
+  } catch {
+    return `${flagEmoji(cc)} ${enCountryName}`;
+  }
+}
 
 function populateCountries(lang) {
   const select = $('country');
   const prevVal = select.value;
-  const t = I18N[lang] || I18N.en;
   let localNames = null;
   let enNames = null;
   try { localNames = new Intl.DisplayNames([lang], { type: 'region' }); } catch {}
@@ -745,13 +965,13 @@ function populateCountries(lang) {
   const items = COUNTRY_CODES.map((cc) => {
     const enName = (enNames && enNames.of(cc)) || cc;
     const locName = (localNames && localNames.of(cc)) || enName;
-    return { value: enName, label: `${flagEmoji(cc)} ${locName}` };
-  }).sort((a, b) => a.label.localeCompare(b.label, lang));
+    return { value: enName, locName, label: `${flagEmoji(cc)} ${locName}` };
+  }).sort((a, b) => a.locName.localeCompare(b.locName, lang));
 
   select.innerHTML = '';
   const def = document.createElement('option');
   def.value = '';
-  def.textContent = t.countrySelect;
+  def.textContent = tStr('countrySelect');
   select.appendChild(def);
 
   items.forEach((it) => {
@@ -771,20 +991,29 @@ function applyLanguage(lang) {
   const isRtl = currentLang === 'ar';
   document.documentElement.lang = currentLang;
   document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+  document.title = tStr('pageTitle');
 
-  const t = I18N[currentLang];
   document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key]) el.textContent = t[key];
+    const val = tStr(el.getAttribute('data-i18n'));
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const val = tStr(el.getAttribute('data-i18n-html'));
+    if (val) el.innerHTML = val;
   });
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-ph');
-    if (t[key]) el.placeholder = t[key];
+    const val = tStr(el.getAttribute('data-i18n-ph'));
+    if (val) el.placeholder = val;
   });
 
+  const defEyebrow = 'One world · Millions of voices';
   const defTitle = 'SHARE YOUR PHOTO OR STORY WITH MILLIONS AROUND THE WORLD.';
-  if (!customSettingsCache || (customSettingsCache.hero_title || '').trim().toUpperCase() === defTitle) {
-    $('heroTitle').innerHTML = t.heroTitleHTML;
+
+  if (customSettingsCache && customSettingsCache.hero_eyebrow && customSettingsCache.hero_eyebrow.trim() !== defEyebrow) {
+    $('heroEyebrow').textContent = customSettingsCache.hero_eyebrow;
+  }
+  if (!customSettingsCache || !customSettingsCache.hero_title || customSettingsCache.hero_title.trim().toUpperCase() === defTitle) {
+    $('heroTitle').innerHTML = tStr('heroTitleHTML');
   } else {
     $('heroTitle').textContent = customSettingsCache.hero_title;
   }
@@ -800,13 +1029,19 @@ $('langSelect').addEventListener('change', () => {
 $('year').textContent = new Date().getFullYear();
 
 function openModal(id) { const m = $(id); if (m) m.classList.add('open'); }
-function closeModal(id) { const m = $(id); if (m) m.classList.remove('open'); }
+function closeModal(id) {
+  const m = $(id);
+  if (!m) return;
+  m.classList.remove('open');
+  if (id === 'lightboxModal') $('lbImg').removeAttribute('src');
+}
 
 $('joinBtn').onclick = () => openModal('modal');
 $('joinBtn2').onclick = () => openModal('modal');
 $('openRemovalBtn').onclick = () => {
   $('remSubId').value = '';
   $('remStatus').textContent = '';
+  $('remStatus').className = 'status';
   openModal('removalModal');
 };
 
@@ -817,10 +1052,10 @@ document.querySelectorAll('[data-close-modal]').forEach((btn) => {
   btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
 });
 document.querySelectorAll('.modal').forEach((m) => {
-  m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+  m.addEventListener('click', (e) => { if (e.target === m) closeModal(m.id); });
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach((m) => m.classList.remove('open'));
+  if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach((m) => closeModal(m.id));
 });
 
 $('story').addEventListener('input', () => {
@@ -845,33 +1080,37 @@ if (TURNSTILE_SITE_KEY) {
 
 let wallOffset = 0;
 let totalLoaded = 0;
+let wallReqId = 0;
 const WALL_PAGE_SIZE = 30;
 
 async function loadSettings() {
-  const { data } = await sb.rpc('get_public_settings');
-  const s = Array.isArray(data) ? data[0] : data;
-  if (!s) return;
-  customSettingsCache = s;
-  const defEyebrow = 'One world · Millions of voices';
-  const defTitle = 'SHARE YOUR PHOTO OR STORY WITH MILLIONS AROUND THE WORLD.';
-  if (s.hero_eyebrow && s.hero_eyebrow !== defEyebrow) $('heroEyebrow').textContent = s.hero_eyebrow;
-  if (s.hero_title && s.hero_title.trim().toUpperCase() !== defTitle) $('heroTitle').textContent = s.hero_title;
-  if (s.support_enabled === false) {
-    $('supportSection').style.display = 'none';
-    $('heroSupportBtn').style.display = 'none';
-  } else if (s.support_url && s.support_url.startsWith('https://')) {
-    $('supportLink').href = s.support_url;
-  }
+  try {
+    const { data, error } = await sb.rpc('get_public_settings');
+    if (error) return;
+    const s = Array.isArray(data) ? data[0] : data;
+    if (!s) return;
+    customSettingsCache = s;
+    if (s.support_enabled === false) {
+      $('supportSection').style.display = 'none';
+      $('heroSupportBtn').style.display = 'none';
+    } else if (s.support_url && s.support_url.startsWith('https://') && !s.support_url.includes('revolut.')) {
+      $('supportLink').href = s.support_url;
+    } else {
+      $('supportLink').href = STRIPE_SUPPORT_URL;
+    }
+  } catch {}
 }
 
 async function loadCounters() {
-  const { data, error } = await sb.rpc('get_public_counters');
-  if (error || !data) return;
-  const row = Array.isArray(data) ? data[0] : data;
-  if (!row) return;
-  $('messageCount').textContent = Number(row.approved_messages || 0).toLocaleString();
-  $('photoCount').textContent = Number(row.approved_photos || 0).toLocaleString();
-  $('supporterCount').textContent = Number(row.confirmed_supporters || 0).toLocaleString();
+  try {
+    const { data, error } = await sb.rpc('get_public_counters');
+    if (error || !data) return;
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row) return;
+    $('messageCount').textContent = Number(row.approved_messages || 0).toLocaleString();
+    $('photoCount').textContent = Number(row.approved_photos || 0).toLocaleString();
+    $('supporterCount').textContent = Number(row.confirmed_supporters || 0).toLocaleString();
+  } catch {}
 }
 
 function openLightbox(imgSrc, authorMeta, storyText) {
@@ -882,16 +1121,21 @@ function openLightbox(imgSrc, authorMeta, storyText) {
   openModal('lightboxModal');
 }
 
+function buildStorageUrl(path) {
+  const cleanPath = String(path).split('/').map(encodeURIComponent).join('/');
+  return `${SUPABASE_URL}/storage/v1/object/public/approved-photos/${cleanPath}`;
+}
+
 function buildTile(p) {
-  const t = I18N[currentLang] || I18N.en;
   const el = document.createElement('article');
   el.className = 'tile';
 
-  const authorText = p.display_name + (p.country ? ` · ${p.country}` : '');
+  const countryLabel = p.country ? getCountryDisplayName(p.country, currentLang) : '';
+  const authorText = p.display_name + (countryLabel ? ` · ${countryLabel}` : '');
   const content = document.createElement('div');
 
   if (p.image_path) {
-    const imgUrl = `${SUPABASE_URL}/storage/v1/object/public/approved-photos/${encodeURIComponent(p.image_path)}`;
+    const imgUrl = buildStorageUrl(p.image_path);
     const wrap = document.createElement('div');
     wrap.className = 'tile-photo-wrap';
     wrap.onclick = () => openLightbox(imgUrl, authorText, p.message || '');
@@ -904,11 +1148,13 @@ function buildTile(p) {
   }
 
   const name = document.createElement('strong');
+  name.dir = 'auto';
   name.textContent = authorText;
   content.append(name);
 
   if (p.message) {
     const msg = document.createElement('p');
+    msg.dir = 'auto';
     msg.textContent = p.message;
     content.append(msg);
   }
@@ -916,14 +1162,15 @@ function buildTile(p) {
   const foot = document.createElement('div');
   foot.className = 'tile-foot';
   const tag = document.createElement('small');
-  tag.textContent = t.pinnedTag;
+  tag.textContent = tStr('pinnedTag');
   const rep = document.createElement('button');
   rep.type = 'button';
   rep.className = 'tile-report';
-  rep.textContent = t.reportBtn;
+  rep.textContent = tStr('reportBtn');
   rep.onclick = () => {
     $('remSubId').value = p.id;
     $('remStatus').textContent = '';
+    $('remStatus').className = 'status';
     openModal('removalModal');
   };
   foot.append(tag, rep);
@@ -933,100 +1180,139 @@ function buildTile(p) {
 }
 
 async function loadWall(reset = true) {
+  const reqId = ++wallReqId;
   if (reset) { wallOffset = 0; totalLoaded = 0; }
-  const t = I18N[currentLang] || I18N.en;
-  const { data, error } = await sb.rpc('get_public_wall', {
-    p_limit: WALL_PAGE_SIZE,
-    p_offset: wallOffset,
-  });
+  $('loadMoreBtn').disabled = true;
 
-  const root = $('tiles');
-  if (error) {
-    if (reset) {
-      root.className = 'wall-grid';
-      root.innerHTML = '<div class="tile"><strong>Unable to load wall</strong><p>Please refresh the page in a moment.</p><small>COMMUNITY WALL</small></div>';
+  try {
+    const { data, error } = await sb.rpc('get_public_wall', {
+      p_limit: WALL_PAGE_SIZE,
+      p_offset: wallOffset,
+    });
+    if (reqId !== wallReqId) return;
+
+    const root = $('tiles');
+    if (error) {
+      if (reset) {
+        root.className = 'wall-grid';
+        root.innerHTML = '';
+        const errTile = document.createElement('div');
+        errTile.className = 'tile';
+        const st = document.createElement('strong'); st.textContent = tStr('wallErrTitle');
+        const p = document.createElement('p'); p.textContent = tStr('wallErrDesc');
+        const sm = document.createElement('small'); sm.textContent = tStr('wallTag');
+        errTile.append(st, p, sm);
+        root.appendChild(errTile);
+      }
+      return;
     }
-    return;
+
+    const posts = data || [];
+    if (reset) root.innerHTML = '';
+
+    if (reset && !posts.length) {
+      root.className = 'wall-grid';
+      const empty = document.createElement('div');
+      empty.className = 'tile';
+      const st = document.createElement('strong'); st.textContent = tStr('emptyTitle');
+      const p = document.createElement('p'); p.textContent = tStr('emptyDesc');
+      const sm = document.createElement('small'); sm.textContent = tStr('wallTag');
+      empty.append(st, p, sm);
+      root.appendChild(empty);
+      $('loadMoreWrap').style.display = 'none';
+      return;
+    }
+
+    posts.forEach((p) => root.appendChild(buildTile(p)));
+    wallOffset += posts.length;
+    totalLoaded += posts.length;
+    root.className = totalLoaded >= 4 ? 'wall-grid masonry' : 'wall-grid';
+    $('loadMoreWrap').style.display = posts.length === WALL_PAGE_SIZE ? 'block' : 'none';
+  } catch {
+    if (reqId === wallReqId && reset) {
+      $('tiles').className = 'wall-grid';
+      $('tiles').innerHTML = '';
+      const errTile = document.createElement('div');
+      errTile.className = 'tile';
+      const st = document.createElement('strong'); st.textContent = tStr('wallErrTitle');
+      const p = document.createElement('p'); p.textContent = tStr('wallErrDesc');
+      const sm = document.createElement('small'); sm.textContent = tStr('wallTag');
+      errTile.append(st, p, sm);
+      $('tiles').appendChild(errTile);
+    }
+  } finally {
+    if (reqId === wallReqId) $('loadMoreBtn').disabled = false;
   }
-
-  const posts = data || [];
-  if (reset) root.innerHTML = '';
-
-  if (reset && !posts.length) {
-    root.className = 'wall-grid';
-    const empty = document.createElement('div');
-    empty.className = 'tile';
-    const st = document.createElement('strong'); st.textContent = t.emptyTitle;
-    const p = document.createElement('p'); p.textContent = t.emptyDesc;
-    const sm = document.createElement('small'); sm.textContent = 'COMMUNITY WALL';
-    empty.append(st, p, sm);
-    root.appendChild(empty);
-    $('loadMoreWrap').style.display = 'none';
-    return;
-  }
-
-  posts.forEach((p) => root.appendChild(buildTile(p)));
-  wallOffset += posts.length;
-  totalLoaded += posts.length;
-  root.className = totalLoaded >= 4 ? 'wall-grid masonry' : 'wall-grid';
-  $('loadMoreWrap').style.display = posts.length === WALL_PAGE_SIZE ? 'block' : 'none';
 }
 
 $('loadMoreBtn').onclick = () => loadWall(false);
 
 function compressToBlob(file) {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = reject;
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = reject;
-      img.onload = () => {
-        const max = 1100;
-        const scale = Math.min(1, max / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(img.width * scale));
-        canvas.height = Math.max(1, Math.round(img.height * scale));
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Compression failed'))), 'image/jpeg', 0.8);
-      };
-      img.src = reader.result;
+    const objUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('Image load failed')); };
+    img.onload = () => {
+      URL.revokeObjectURL(objUrl);
+      const max = 1100;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Compression failed'))), 'image/jpeg', 0.82);
     };
-    reader.readAsDataURL(file);
+    img.src = objUrl;
   });
 }
 
 let previewUrl = '';
+let compressedPhotoBlob = null;
+
+function clearPhotoPreview() {
+  if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = ''; }
+  compressedPhotoBlob = null;
+  $('preview').style.display = 'none';
+  $('preview').removeAttribute('src');
+}
+
 $('photo').addEventListener('change', async () => {
   const f = $('photo').files[0];
-  if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = ''; }
-  if (!f) { $('preview').style.display = 'none'; return; }
+  const statusEl = $('status');
+  statusEl.textContent = '';
+  statusEl.className = 'status';
+  clearPhotoPreview();
+
+  if (!f) return;
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type)) {
-    alert('Only JPEG, PNG, or WebP images are supported.');
+    statusEl.className = 'status error';
+    statusEl.textContent = tStr('errImgType');
     $('photo').value = '';
-    $('preview').style.display = 'none';
     return;
   }
   if (f.size > 8 * 1024 * 1024) {
-    alert('Please choose an image smaller than 8 MB.');
+    statusEl.className = 'status error';
+    statusEl.textContent = tStr('errImgSize');
     $('photo').value = '';
-    $('preview').style.display = 'none';
     return;
   }
   try {
-    const blob = await compressToBlob(f);
-    previewUrl = URL.createObjectURL(blob);
+    compressedPhotoBlob = await compressToBlob(f);
+    previewUrl = URL.createObjectURL(compressedPhotoBlob);
     $('preview').src = previewUrl;
     $('preview').style.display = 'block';
   } catch {
-    $('status').className = 'status error';
-    $('status').textContent = 'Could not read this image.';
+    statusEl.className = 'status error';
+    statusEl.textContent = tStr('errImgRead');
+    $('photo').value = '';
   }
 });
 
 $('postForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const t = I18N[currentLang] || I18N.en;
   const statusEl = $('status');
   statusEl.className = 'status';
   statusEl.textContent = '';
@@ -1036,13 +1322,13 @@ $('postForm').addEventListener('submit', async (e) => {
   const story = $('story').value.trim();
   const file = $('photo').files[0];
 
-  if (!name) { statusEl.className = 'status error'; statusEl.textContent = 'Please enter a display name.'; return; }
-  if (!story && !file) { statusEl.className = 'status error'; statusEl.textContent = 'Please add a photo or write a story.'; return; }
-  if (!$('consentBox').checked) { statusEl.className = 'status error'; statusEl.textContent = 'Please confirm the consent checkbox.'; return; }
+  if (!name) { statusEl.className = 'status error'; statusEl.textContent = tStr('errName'); return; }
+  if (!story && !file) { statusEl.className = 'status error'; statusEl.textContent = tStr('errContent'); return; }
+  if (!$('consentBox').checked) { statusEl.className = 'status error'; statusEl.textContent = tStr('errConsent'); return; }
 
   const btn = $('submitBtn');
   btn.disabled = true;
-  btn.textContent = t.submitting;
+  btn.textContent = tStr('submitting');
 
   try {
     const fd = new FormData();
@@ -1054,8 +1340,8 @@ $('postForm').addEventListener('submit', async (e) => {
     if (turnstilePostToken) fd.append('turnstile_token', turnstilePostToken);
 
     if (file) {
-      const compressedBlob = await compressToBlob(file);
-      fd.append('photo', compressedBlob, 'photo.jpg');
+      const blob = compressedPhotoBlob || await compressToBlob(file);
+      fd.append('photo', blob, 'photo.jpg');
     }
 
     const res = await fetch(`${SUPABASE_URL}/functions/v1/submit-contribution`, {
@@ -1067,34 +1353,33 @@ $('postForm').addEventListener('submit', async (e) => {
 
     if (!res.ok) {
       statusEl.className = 'status error';
-      statusEl.textContent = out.error || 'Submission failed. Please try again.';
+      statusEl.textContent = out.error || tStr('errNetwork');
     } else {
       statusEl.className = 'status';
-      statusEl.textContent = out.message || 'Thank you! Your contribution is waiting for review.';
+      statusEl.textContent = tStr('okSubmit');
       e.target.reset();
       $('storyChars').textContent = '0';
-      $('preview').style.display = 'none';
+      clearPhotoPreview();
       if (window.turnstile) { window.turnstile.reset(); turnstilePostToken = ''; }
     }
   } catch {
     statusEl.className = 'status error';
-    statusEl.textContent = 'Network error. Please try again.';
+    statusEl.textContent = tStr('errNetwork');
   } finally {
     btn.disabled = false;
-    btn.textContent = t.btnSubmit;
+    btn.textContent = tStr('btnSubmit');
   }
 });
 
 $('removalForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const t = I18N[currentLang] || I18N.en;
   const statusEl = $('remStatus');
   statusEl.className = 'status';
   statusEl.textContent = '';
 
   const btn = $('remBtn');
   btn.disabled = true;
-  btn.textContent = t.submitting;
+  btn.textContent = tStr('submitting');
 
   try {
     const res = await fetch(`${SUPABASE_URL}/functions/v1/removal-request`, {
@@ -1112,19 +1397,19 @@ $('removalForm').addEventListener('submit', async (e) => {
     const out = await res.json();
     if (!res.ok) {
       statusEl.className = 'status error';
-      statusEl.textContent = out.error || 'Could not send request.';
+      statusEl.textContent = out.error || tStr('errNetwork');
     } else {
       statusEl.className = 'status';
-      statusEl.textContent = out.message || 'Your request has been received.';
+      statusEl.textContent = tStr('okRem');
       e.target.reset();
       if (window.turnstile) { window.turnstile.reset(); turnstileRemToken = ''; }
     }
   } catch {
     statusEl.className = 'status error';
-    statusEl.textContent = 'Network error. Please try again.';
+    statusEl.textContent = tStr('errNetwork');
   } finally {
     btn.disabled = false;
-    btn.textContent = t.remBtn;
+    btn.textContent = tStr('remBtn');
   }
 });
 
